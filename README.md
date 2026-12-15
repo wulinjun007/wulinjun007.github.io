@@ -88,6 +88,15 @@ gh api -X POST repos/<owner>/<repo>/pages -f source[branch]=main -f source[path]
 - 截图来自各项目公开仓库（LangGraph、n8n、OpenHands、Mastra、Vibe Kanban），版权归原项目所有，仅用于说明界面与机制；每张图的路径、版本在项目详情中标注。
 - 安全与合规：本站是工作底稿，不构成安全认证或法律意见；机器人现场安全以现行标准（如 ISO 12100、ISO 10218-1/-2:2025 等）、当地法规与持证评估为准。
 
+## 另一个站点
+
+**知己 · KNOW YOURSELF**：性与生殖健康科普，中英双语。每篇都写明适合谁读、谁写的、谁审的、什么时候核对过，出处可以逐条查。
+
+- 网站：<https://wulinjun007.github.io/know-yourself/>
+- 源码：<https://github.com/wulinjun007/know-yourself>
+
+内容尚未经过医学专家审核，页面上已如实标注。
+
 ## 许可
 
 本站原创文字与代码可自由用于个人学习与内部研究，请保留出处链接；转载/商用请联系。第三方项目名称、截图与链接归各自作者所有，遵循各自许可证（n8n 为 Sustainable Use License，Dify 为修改版 Apache 2.0，Mastra/Langfuse/LiteLLM 含企业目录，Open WebUI 含品牌条款，使用前请核对）。
