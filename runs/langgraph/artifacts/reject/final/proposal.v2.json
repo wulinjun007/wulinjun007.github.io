@@ -1,0 +1,158 @@
+{
+  "run_id": "patrol-7f3a-reject",
+  "version": 2,
+  "mode": "reject",
+  "outcome": "approved",
+  "idempotency_key": "1210525c95d69315-v2",
+  "input_hash": "fae5d44310b44abc9ecb375cfdc2cf6529890d88596b98fa15d157b502d75d03",
+  "model_calls": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "elapsed_s": 26.36,
+      "eval_count": 523,
+      "prompt_tokens": 908,
+      "eval_duration_s": 26.25,
+      "tokens_per_s": 19.9,
+      "done_reason": "stop",
+      "stage": "extract",
+      "wall_s": 26.36
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "elapsed_s": 32.91,
+      "eval_count": 649,
+      "prompt_tokens": 1278,
+      "eval_duration_s": 32.81,
+      "tokens_per_s": 19.8,
+      "done_reason": "stop",
+      "stage": "review",
+      "wall_s": 32.91
+    }
+  ],
+  "constraints": [
+    {
+      "constraint": "两台机器人替代夜班保安，覆盖 6000 平米",
+      "source": "客户设备经理",
+      "type": "预算/工期/场地/网络/安全/作业/商务"
+    },
+    {
+      "constraint": "人机混行，必须保证安全",
+      "source": "客户 EHS",
+      "type": "安全/作业"
+    },
+    {
+      "constraint": "预算 80 万以内",
+      "source": "客户采购",
+      "type": "预算/工期/场地/网络/安全/作业/商务"
+    },
+    {
+      "constraint": "30 天上线",
+      "source": "客户采购",
+      "type": "预算/工期/场地/网络/安全/作业/商务"
+    },
+    {
+      "constraint": "POC 两周，不行就换别家",
+      "source": "客户采购",
+      "type": "预算/工期/场地/网络/安全/作业/商务"
+    },
+    {
+      "constraint": "晚上 22:00 到 05:00 有叉车进出",
+      "source": "一线班长",
+      "type": "作业"
+    },
+    {
+      "constraint": "B 区西侧 Wi-Fi 老掉线",
+      "source": "一线班长",
+      "type": "网络"
+    },
+    {
+      "constraint": "A 区门口有 3 厘米门槛，机器人过得去吗？",
+      "source": "一线班长",
+      "type": "场地"
+    },
+    {
+      "constraint": "地上有时有切削液",
+      "source": "一线班长",
+      "type": "场地"
+    },
+    {
+      "constraint": "不能影响白天生产",
+      "source": "一线班长",
+      "type": "作业"
+    },
+    {
+      "constraint": "提交风险评估",
+      "source": "客户 EHS",
+      "type": "安全"
+    }
+  ],
+  "review": {
+    "verdict": "no-go",
+    "findings": [
+      {
+        "issue": "无出处的数字/承诺",
+        "evidence": "客户设备经理承诺两台机器人替代夜班保安，覆盖 6000 平米，但未提供具体型号或品牌。",
+        "why": "无具体型号或品牌，无法验证其实际性能和成本。",
+        "fix": "要求客户提供具体型号或品牌，并提供详细的技术规格书。",
+        "severity": "blocker"
+      },
+      {
+        "issue": "被忽略的硬约束",
+        "evidence": "客户 EHS 要求提交风险评估，但未提供第三方安全评估报告。",
+        "why": "风险评估是必须的，但未提供第三方报告，无法确保方案的安全性。",
+        "fix": "要求客户提供第三方安全评估报告，或自行完成风险评估。",
+        "severity": "blocker"
+      },
+      {
+        "issue": "无法验收的指标",
+        "evidence": "POC 验收标准未明确，无法测量和验证。",
+        "why": "验收标准不明确，无法验证方案的实际效果。",
+        "fix": "明确 POC 验收标准，包括可测量的指标、起止点、样本量和异常处理。",
+        "severity": "blocker"
+      },
+      {
+        "issue": "无出处的数字/承诺",
+        "evidence": "客户采购承诺预算 80 万以内，但未提供详细预算分配。",
+        "why": "无详细预算分配，无法验证方案的实际成本。",
+        "fix": "要求客户提供详细预算分配，包括设备、人力、网络等各项费用。",
+        "severity": "blocker"
+      },
+      {
+        "issue": "被忽略的硬约束",
+        "evidence": "客户采购承诺 30 天上线，但未提供详细的实施计划。",
+        "why": "实施计划不明确，无法确保方案在规定时间内上线。",
+        "fix": "要求客户提供详细的实施计划，包括设备采购、安装、调试等各阶段的时间安排。",
+        "severity": "blocker"
+      },
+      {
+        "issue": "无出处的数字/承诺",
+        "evidence": "客户采购承诺 POC 两周，但未提供具体的 POC 计划。",
+        "why": "POC 计划不明确，无法验证方案的实际效果。",
+        "fix": "要求客户提供具体的 POC 计划，包括测试内容、测试方法和预期结果。",
+        "severity": "blocker"
+      }
+    ],
+    "missing": [
+      "具体型号或品牌",
+      "第三方安全评估报告",
+      "详细的预算分配",
+      "详细的实施计划",
+      "具体的 POC 计划"
+    ],
+    "conflicts": [
+      "客户设备经理和一线班长对机器人是否能通过 3 厘米门槛的描述不一致",
+      "客户设备经理和一线班长对车间网络信号的描述不一致"
+    ]
+  },
+  "human_edits": [],
+  "human_reason": "补证清单和 v2 措辞可接受；进入 POC 前置条件确认",
+  "fallback_used": false,
+  "node_runs": {
+    "intake": 1,
+    "extract": 1,
+    "review": 1,
+    "human_gate": 2,
+    "repair": 1
+  },
+  "finalized_at": "2026-12-14T20:34:27+00:00"
+}

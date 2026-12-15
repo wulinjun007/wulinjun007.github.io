@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>现场之间 · 机器人产品方案工程师工作底稿</title>
+  <meta name="description" content="机器人产品方案工程师的工作底稿：付费价值公式、成长阶梯、AI 工作流、20 个已核验的 GitHub 自动化工作台、三条异常恢复路径和 5 套可执行验证方案。">
+  <meta property="og:title" content="现场之间 · 机器人产品方案工程师工作底稿">
+  <meta property="og:description" content="把现场，翻译成可交付的方案。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="scroll-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a class="brand" href="#top" aria-label="现场之间，回到顶部">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28"><rect x="2.5" y="2.5" width="23" height="23" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 19.5 19.5 8M8 9.5h7M13 19.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.2" cy="19.2" r="2.1" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text"><strong>现场之间</strong><small>FIELDWORK · 方案工程师工作底稿</small></span>
+    </a>
+    <nav class="nav" id="primaryNav" aria-label="章节导航">
+      <a href="#value">价值</a>
+      <a href="#craft">能力</a>
+      <a href="#ai">AI 工作流</a>
+      <a href="#workbench">工作台</a>
+      <a href="#branches">演练</a>
+      <a href="#models">核对</a>
+      <a href="#traps">避坑</a>
+      <a href="#validation">验证</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="#workbench">20 个工作台 <span aria-hidden="true">↘</span></a>
+      <button class="menu-button" id="menuButton" aria-label="打开导航菜单" aria-expanded="false" aria-controls="primaryNav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="eyebrow-dot"></span>机器人产品方案工程师 / 工作底稿 · 2026.12</p>
+        <h1>把现场，<br>翻译成<span class="hero-mark">可交付</span><br>的方案。</h1>
+        <p class="hero-lede">不是把客户的话转发给研发。是把现场的约束，拆成能判断的取舍、能落地的方案、能验收的指标，和下一次还能复用的资产。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#workbench">打开工作台 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-quiet" href="#branches">看三条恢复路径 <span aria-hidden="true">↘</span></a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt>20</dt><dd>已核验 GitHub 工作台</dd></div>
+          <div><dt>3</dt><dd>正常 / 超时 / 退回路径</dd></div>
+          <div><dt>5</dt><dd>可执行的验证方案</dd></div>
+        </dl>
+      </div>
+
+      <figure class="hero-figure reveal" aria-labelledby="heroFigureCaption">
+        <div class="blueprint">
+          <svg viewBox="0 0 620 650" role="img" aria-label="机加车间夜间巡检方案评审示意图：包含机器人工作区、安全边界、巡检路线、Wi-Fi 盲区、叉车混行区和待确认约束标注">
+            <defs>
+              <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1" fill="#151714" opacity=".16"/></pattern>
+              <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#B8B1A2" stroke-width="2"/></pattern>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#151714"/></marker>
+              <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#E95221"/></marker>
+            </defs>
+            <rect x="14" y="14" width="592" height="622" rx="18" fill="#EDE9DE" stroke="#151714" stroke-width="1.4"/>
+            <rect x="14" y="14" width="592" height="622" rx="18" fill="url(#dots)"/>
+            <g font-family="SF Mono, ui-monospace, Menlo, monospace" font-size="10.5" fill="#55594F" letter-spacing=".06em">
+              <text x="36" y="44">SITE 04 / 机加车间 · 夜间巡检</text>
+              <text x="584" y="44" text-anchor="end">REV. C / 1:200</text>
+              <line x1="36" y1="54" x2="584" y2="54" stroke="#151714" stroke-width="1" opacity=".35"/>
+            </g>
+            <!-- floor plan -->
+            <path d="M62 108 H552 V500 H442 V572 H62 Z" fill="#F6F3EA" stroke="#151714" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M62 214 H304 M304 108 V214 M374 214 V404 M374 444 H552 M442 500 V572" fill="none" stroke="#151714" stroke-width="1.4" opacity=".55"/>
+            <g font-family="SF Mono, ui-monospace, Menlo, monospace" font-size="9.5" fill="#777A70" letter-spacing=".08em">
+              <text x="78" y="132">A 区 / 机加</text><text x="392" y="132">B 区 / 装配</text><text x="88" y="558">C 区 / 缓存</text>
+            </g>
+            <!-- safety zone -->
+            <rect x="104" y="250" width="196" height="204" rx="26" fill="#E95221" fill-opacity=".06" stroke="#E95221" stroke-width="1.8" stroke-dasharray="8 6"/>
+            <text x="114" y="272" font-family="PingFang SC, sans-serif" font-size="12" font-weight="600" fill="#C74419">安全边界 · 最小间隔待核</text>
+            <!-- robot cell -->
+            <g transform="translate(196 374)">
+              <ellipse cx="0" cy="72" rx="58" ry="12" fill="#151714" opacity=".08"/>
+              <rect x="-34" y="54" width="68" height="18" rx="5" fill="#151714"/>
+              <circle cx="0" cy="48" r="15" fill="#F6F3EA" stroke="#151714" stroke-width="4"/>
+              <path d="M0 40 L-20 -30" stroke="#151714" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="-20" cy="-36" r="12" fill="#F6F3EA" stroke="#151714" stroke-width="4"/>
+              <path d="M-14 -42 L52 -78" stroke="#151714" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="58" cy="-82" r="10" fill="#E95221" stroke="#151714" stroke-width="3"/>
+              <path d="M64 -88 L92 -102 M68 -80 L100 -84" stroke="#151714" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="0" cy="48" r="4" fill="#E95221"/>
+            </g>
+            <!-- AGV route -->
+            <path d="M96 512 C170 480 230 540 316 520 S 436 462 520 476" fill="none" stroke="#151714" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round" marker-end="url(#arrow)"/>
+            <g transform="translate(378 502)">
+              <rect x="-22" y="-16" width="44" height="32" rx="8" fill="#F6F3EA" stroke="#151714" stroke-width="2"/>
+              <path d="M-14 2 H14 M-10 -7 H10" stroke="#151714" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="-12" cy="19" r="4" fill="#151714"/><circle cx="12" cy="19" r="4" fill="#151714"/>
+            </g>
+            <!-- wifi blind spot -->
+            <circle cx="486" cy="306" r="46" fill="url(#hatch)" opacity=".55"/>
+            <circle cx="486" cy="306" r="46" fill="none" stroke="#151714" stroke-width="1.4" stroke-dasharray="3 5"/>
+            <text x="486" y="303" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12" font-weight="600" fill="#151714">Wi-Fi 盲区</text>
+            <text x="486" y="321" text-anchor="middle" font-family="SF Mono, monospace" font-size="9.5" fill="#55594F">3 处 / 待复测</text>
+            <!-- forklift crossing -->
+            <g transform="translate(300 300)">
+              <path d="M-34 14 H34 V-8 H6 L-6 -24 H-26 V14 Z" fill="#F6F3EA" stroke="#151714" stroke-width="1.8"/>
+              <circle cx="-18" cy="18" r="6" fill="#151714"/><circle cx="18" cy="18" r="6" fill="#151714"/>
+              <path d="M-42 26 H44" stroke="#E95221" stroke-width="2" stroke-dasharray="5 4"/>
+            </g>
+            <text x="288" y="346" font-family="PingFang SC, sans-serif" font-size="11.5" fill="#C74419" font-weight="600">叉车混行 · 22:00–05:00</text>
+            <!-- callouts -->
+            <g font-family="PingFang SC, sans-serif" font-size="12.5" fill="#151714">
+              <rect x="42" y="596" width="236" height="24" rx="12" fill="#151714"/>
+              <text x="56" y="612" fill="#F6F3EA" font-size="11">已确认 6</text><text x="116" y="612" fill="#F6F3EA" font-size="11">待补证 4</text><text x="180" y="612" fill="#F6F3EA" font-size="11">口径冲突 2</text>
+              <g transform="translate(300 594)">
+                <circle cx="10" cy="10" r="5" fill="#E95221"/><text x="22" y="14" font-size="11.5">待人工确认</text>
+              </g>
+            </g>
+            <!-- annotation lines -->
+            <g stroke="#151714" stroke-width="1.1" opacity=".75" fill="none">
+              <path d="M118 490 L138 548 L252 548" marker-start="url(#arrow)"/>
+              <path d="M490 352 L490 388 L432 388"/>
+              <path d="M300 252 L300 222 L372 222"/>
+            </g>
+            <g font-family="PingFang SC, sans-serif" font-size="11.5" fill="#151714">
+              <rect x="250" y="534" width="138" height="28" rx="5" fill="#F6F3EA" stroke="#151714" stroke-width="1.1"/>
+              <text x="260" y="553">门槛 30 mm · 通行待验证</text>
+              <rect x="356" y="206" width="164" height="28" rx="5" fill="#F6F3EA" stroke="#151714" stroke-width="1.1"/>
+              <text x="366" y="225">告警 37 条 · 误报率待核</text>
+            </g>
+          </svg>
+        </div>
+        <figcaption id="heroFigureCaption" class="hero-caption">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span><strong>评审台 · 样本 04</strong>　本地模型抽约束，远端模型挑漏洞，人只做决定。</span>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="hero-foot">
+      <span>先判断值不值得做</span><span class="foot-sep">/</span><span>再决定怎么做</span><span class="foot-sep">/</span><span>最后证明做成了</span>
+      <a href="#value" class="hero-scroll">向下读 <span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <!-- 01 VALUE -->
+  <section class="section" id="value">
+    <div class="section-head reveal">
+      <div class="section-index"><span>01</span><em>VALUE</em></div>
+      <div class="section-title">
+        <p class="kicker">先算账</p>
+        <h2>公司买的不是你的工时，<br>是你带来的<span class="hl">净收益</span>。</h2>
+      </div>
+      <p class="section-lede">提高付费价值，不是多加班、多学工具。是把产出锚定在增收、降本、止损三件事上，再让价值可被看见、可复用、不可轻易替代。</p>
+    </div>
+
+    <div class="equation-wrap reveal">
+      <div class="equation" role="group" aria-label="付费价值公式，点击各项查看方案岗动作">
+        <span class="eq-word">付费价值</span>
+        <span class="eq-op">=</span>
+        <span class="eq-paren">(</span>
+        <button class="eq-term is-active" data-term="revenue" type="button"><span class="eq-plus">+</span>增收</button>
+        <button class="eq-term" data-term="cost" type="button"><span class="eq-plus">+</span>降本</button>
+        <button class="eq-term" data-term="risk" type="button"><span class="eq-plus">+</span>止损</button>
+        <span class="eq-paren">)</span>
+        <span class="eq-op">−</span>
+        <button class="eq-term eq-term-muted" data-term="mgmt" type="button">管理成本</button>
+      </div>
+      <p class="equation-note">收益要大于“团队为了用你而多出来的评审、沟通、返工”。否则再忙，净收益也为负。</p>
+    </div>
+
+    <div class="value-panel reveal" id="valuePanel" aria-live="polite"></div>
+
+    <div class="value-bottom reveal">
+      <div class="oral-card">
+        <div class="oral-head"><span class="mono-label">面试 / 谈薪 · 30 秒口述版</span><button class="copy-btn" data-copy-target="oralText" type="button">复制</button></div>
+        <blockquote id="oralText">我提高岗位价值的方式，是在方案阶段帮团队拿下高价值项目、拦截无效研发投入、提前规避项目风险，同时把零散项目经验沉淀成可复用的标准资产，持续帮业务增收、降本、控风险。</blockquote>
+        <p class="oral-foot">别只说“我很努力”。说清楚你让哪笔钱多进来、哪笔钱少花出去、哪个坑没踩。</p>
+      </div>
+      <div class="self-check">
+        <span class="mono-label">反证自检 · 如果今天你不在</span>
+        <ul class="check-list">
+          <li><span class="x-mark">×</span>哪件事会明显变慢、变贵，或风险变高？说不出来，价值就还没被证明。</li>
+          <li><span class="x-mark">×</span>你忙的事，销售、研发、客户其中一方能直接指出“因为这份东西改变了什么”吗？</li>
+          <li><span class="x-mark">×</span>换一个新人 + AI，多久能接替？如果只要一周，你的溢价来自哪里？</li>
+        </ul>
+        <p class="self-check-kicker">不涨价值的四种努力：文档好看但不能落地 · 无差别接定制 · 只记录问题不推动解决 · 学无关技能不绑定业务。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 CRAFT -->
+  <section class="section section-alt" id="craft">
+    <div class="section-head reveal">
+      <div class="section-index"><span>02</span><em>CRAFT</em></div>
+      <div class="section-title">
+        <p class="kicker">能力与时间</p>
+        <h2>优秀不是更快地写文档，<br>是更早地做对<span class="hl">判断</span>。</h2>
+      </div>
+      <p class="section-lede">岗位不是“需求传声筒”。它是“现场场景 → 产品能力”的翻译、裁判和建设者。合格靠流程，优秀靠取舍，专家靠定义场景。</p>
+    </div>
+
+    <div class="ladder reveal" aria-label="成长阶梯">
+      <article class="ladder-step">
+        <div class="ladder-top"><span class="ladder-no">01</span><span class="ladder-status">入门到独立</span></div>
+        <h3>合格 <span>6–12 个月</span></h3>
+        <p class="ladder-line">能独立把一件事从现场问到交付。</p>
+        <ul>
+          <li>清楚自家硬件、算法边界，看得懂参数</li>
+          <li>独立对接客户与一线，分清表面诉求和真实痛点</li>
+          <li>输出场景方案、复盘、结构化需求</li>
+          <li>走通：收集 → 评估 → 提需求 → 落地验证</li>
+          <li>知道哪些是一次性定制，哪些该进产品主线</li>
+        </ul>
+        <div class="ladder-risk"><strong>最大风险</strong>：没人给评审、不下现场，干两年仍停在“跑腿对接”。</div>
+      </article>
+      <article class="ladder-step ladder-step-key">
+        <div class="ladder-top"><span class="ladder-no">02</span><span class="ladder-status">JD 期待的资深</span></div>
+        <h3>优秀 <span>2–3 年</span></h3>
+        <p class="ladder-line">不依赖别人，能预判、能取舍、能沉淀。</p>
+        <ul>
+          <li>自己预判场景风险、评估成本收益、主动做取舍</li>
+          <li>不等客户提需求，主动挖一类场景的共性</li>
+          <li>搭场景库、风险库、标准方案，降低团队重复劳动</li>
+          <li>在客户、销售、工程、研发之间对齐预期、化解冲突</li>
+          <li>陌生场景也能快速拆解，不只套旧模板</li>
+        </ul>
+        <div class="ladder-risk"><strong>为什么慢</strong>：难的不是写文档，是现场隐性约束。只能靠项目踩坑和复盘积累。</div>
+      </article>
+      <article class="ladder-step">
+        <div class="ladder-top"><span class="ladder-no">03</span><span class="ladder-status">岗位上限</span></div>
+        <h3>专家 <span>4–6 年+</span></h3>
+        <p class="ladder-line">从做方案，变成定义什么场景值得做。</p>
+        <ul>
+          <li>做行业场景架构，参与产品线规划</li>
+          <li>评估新方向、新场景的机会与长期风险</li>
+          <li>评审高难度项目，给团队定判断标准</li>
+          <li>对外能作为行业场景顾问</li>
+        </ul>
+        <div class="ladder-risk"><strong>分水岭</strong>：能不能在信息不全时，拍出“接 / 不接 / 有条件接”的结论并承担后果。</div>
+      </article>
+    </div>
+
+    <div class="calibration reveal">
+      <div class="cal-left">
+        <span class="mono-label">给你的校准 · 游戏交互转机器人方案</span>
+        <h3>你已经有“拆链路”的底子，缺的是现场约束。</h3>
+      </div>
+      <div class="cal-grid">
+        <div><span class="cal-k">已有优势</span><p>需求拆解、体验链路、迭代闭环、结构化文档。能直接迁移的是“怎么把模糊诉求拆成可验证的状态与反馈”。</p></div>
+        <div><span class="cal-k">必须补齐</span><p>机器人硬件参数、节拍与成本、安全约束、工业现场、To-B 决策链。不是看书能补的，要跟现场、跟复盘。</p></div>
+        <div><span class="cal-k">现实节奏</span><p><strong>合格 5–8 个月</strong>（前提：能下现场 + 有人评审）；<strong>接近优秀约 2 年</strong>。加速器是多样化项目 + 导师 + 定期复盘。</p></div>
+      </div>
+    </div>
+
+    <div class="abilities reveal">
+      <div class="block-head"><span class="mono-label">五项能力 · 每项都要有可验证的作品</span><h3>别写“精通”，拿东西出来。</h3></div>
+      <ol class="ability-list">
+        <li><span class="ab-no">A</span><div><h4>场景与技术判断力</h4><p>清楚机器人能力上限、硬件参数、算法适用范围；知道什么做得到、什么代价极高、什么不可行。</p><span class="ab-proof">作品：一页纸可行性结论——可做 / 有条件 / 不可做，附代价与边界。</span></div></li>
+        <li><span class="ab-no">B</span><div><h4>需求拆解与结构化输出</h4><p>把零散诉求拆成业务目标、约束条件、功能要求、验收标准、风险；研发、交付、客户都看得懂。</p><span class="ab-proof">作品：把 12 条零散诉求拆成 4 类，并给出 6 条可测验收标准。</span></div></li>
+        <li><span class="ab-no">C</span><div><h4>多方沟通与对齐</h4><p>你是枢纽：客户、现场、销售、产品、研发、算法。听得懂模糊描述，也敢讲清产品边界。</p><span class="ab-proof">作品：三方确认的一页纸纪要——结论、边界、未决项、负责人、日期。</span></div></li>
+        <li><span class="ab-no">D</span><div><h4>落地跟踪与复盘迭代</h4><p>跟进部署、试用、正式作业；把问题分成产品缺陷、方案适配错误、使用不当、外部环境，给出不同改进路径。</p><span class="ab-proof">作品：问题归因表 + 改进项关闭记录，而不是一堆聊天截图。</span></div></li>
+        <li><span class="ab-no">E</span><div><h4>产品思维与成本意识</h4><p>站在整条产品线看：这个需求该进标准产品、做项目隔离，还是拒绝？新增能力的维护成本值不值？</p><span class="ab-proof">作品：定制 vs 标准化的成本对比 + 明确建议。</span></div></li>
+      </ol>
+    </div>
+
+    <div class="admission reveal">
+      <div class="block-head"><span class="mono-label">日常方法 · 需求准入三岔口</span><h3>不是所有需求都配得上研发排期。</h3></div>
+      <div class="fork">
+        <div class="fork-step"><span class="fork-no">1</span><strong>收到诉求</strong><small>先别问“要什么功能”</small></div>
+        <div class="fork-arrow" aria-hidden="true">→</div>
+        <div class="fork-step"><span class="fork-no">2</span><strong>现场补信息</strong><small>作业目标、约束、现有替代做法</small></div>
+        <div class="fork-arrow" aria-hidden="true">→</div>
+        <div class="fork-step"><span class="fork-no">3</span><strong>识别真痛点</strong><small>区分痛点 / 方案诉求 / 偏好 / 伪需求</small></div>
+        <div class="fork-arrow" aria-hidden="true">→</div>
+        <div class="fork-step fork-eval"><span class="fork-no">4</span><strong>可行性评估</strong><small>收益 × 技术代价 × 改造成本 × 风险</small></div>
+      </div>
+      <div class="fork-branches">
+        <article class="branch branch-yes"><span class="branch-tag">✅ 纳入产品迭代</span><h4>共性、高价值、适合标准化</h4><p>写清复用项目数、产品改造成本、维护成本；进路线图前先过评审。</p></article>
+        <article class="branch branch-maybe"><span class="branch-tag">⚠️ 项目临时适配</span><h4>一次性、定制、时效强</h4><p>做好隔离：不进主线、单独分支或配置；写清后续是否回收为标准能力。</p></article>
+        <article class="branch branch-no"><span class="branch-tag">❌ 拒绝</span><h4>成本极高、违背定位、风险不可控</h4><p>必须同时给替代路径。只说不，不叫判断；说清为什么以及还能怎么做，才是。</p></article>
+      </div>
+      <div class="asset-strip">
+        <div class="asset-title"><span class="mono-label">固定维护的三份资产</span><p>资产只收“被用过”的，不然就是负债。</p></div>
+        <div class="asset"><strong>场景库</strong><span>一类场景的通用流程、典型痛点、标准适配方案</span></div>
+        <div class="asset"><strong>风险库</strong><span>高频现场坑点、边界限制、失败案例与触发信号</span></div>
+        <div class="asset"><strong>取舍记录</strong><span>过往“接 / 不接”的理由，避免反复争论同一问题</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 AI -->
+  <section class="section section-dark" id="ai">
+    <div class="section-head reveal">
+      <div class="section-index"><span>03</span><em>AI LOOP</em></div>
+      <div class="section-title">
+        <p class="kicker">AI 工作流 · 从工具到回路</p>
+        <h2>别问 AI 要答案。<br>让它跑候选，<span class="hl">你来定裁判</span>。</h2>
+      </div>
+      <p class="section-lede">普通用户拿 AI 当问答工具；高薪使用者用 AI 搭验证闭环、放大判断、跑对抗式思辨。分水岭不是提示词，是谁定义评价标准、谁掌握验证回路、谁控制目标函数。</p>
+    </div>
+
+    <div class="loop reveal">
+      <div class="loop-diagram" aria-label="AI 工作回路：定义目标、生成候选、自动验证、人类复盘">
+        <div class="loop-step"><span>01</span><strong>定义目标</strong><p>这次交付的通过标准是什么？哪些错绝对不能犯？</p></div>
+        <div class="loop-arrow" aria-hidden="true">→</div>
+        <div class="loop-step"><span>02</span><strong>生成候选</strong><p>让本地/远端模型批量出方案、抓约束、写评审意见。</p></div>
+        <div class="loop-arrow" aria-hidden="true">→</div>
+        <div class="loop-step"><span>03</span><strong>自动验证</strong><p>schema、断言、交叉评审、超时回退；失败的进队列。</p></div>
+        <div class="loop-arrow" aria-hidden="true">→</div>
+        <div class="loop-step"><span>04</span><strong>人类复盘</strong><p>只看失败案例，改判卷规则，更新评分集与模板。</p></div>
+      </div>
+      <div class="loop-center"><span class="mono-label">始终由人守住</span><strong>目标函数 · 价值判断 · 风险底线</strong><span>AI 负责生成与反证，不替你承担结果。</span></div>
+    </div>
+
+    <div class="tiers reveal">
+      <div class="block-head"><span class="mono-label">同一套能力，四档用法</span><h3>薪资越高，AI 越少替你“执行”，越多替你“反证”。</h3></div>
+      <div class="tier-list">
+        <article class="tier">
+          <div class="tier-pay"><span>30–80w</span><small>成熟工程师 / 资深方案 / 交互</small></div>
+          <div class="tier-role"><strong>AI 是效率放大器</strong><p>初稿、抽取、测试、PRD、评审自查。你定框架、全量验收、跑现场、扛落地风险。</p><div class="tier-warn">误区：让 AI 直接出终稿，不做边界校验。</div></div>
+          <div class="tier-now"><span class="mono-label">放在方案岗</span><p>把 30 页历史方案变成 10 条检查表；把现场纪要变成结构化约束；把自己的评审清单变成可复用 prompt。</p></div>
+        </article>
+        <article class="tier">
+          <div class="tier-pay"><span>100–300w</span><small>核心算法 / 高级研究员 / 方向负责人</small></div>
+          <div class="tier-role"><strong>AI 是自动化实验台</strong><p>批量跑消融、扫参、对比基线、复现论文；自建小型 Agent 工作流，用 LLM-as-judge 把主观效果变成指标。</p><div class="tier-warn">人聚焦：选方向、设计假设、解读失败案例。</div></div>
+          <div class="tier-now"><span class="mono-label">放在方案岗</span><p>用 20 份脱敏 brief 建评测集；同一份题跑本地/远端模型；用“风险发现数、验收可测率、人工修改分钟数”选模型。</p></div>
+        </article>
+        <article class="tier">
+          <div class="tier-pay"><span>500w–千万</span><small>顶尖研究员 / 首席科学家 / 实验室负责人</small></div>
+          <div class="tier-role"><strong>AI 是假设生成器 + 红队</strong><p>定义新 benchmark、新评估范式；搭自改进闭环；让 AI 攻击自己的技术路线，推演失败路径与安全风险。</p><div class="tier-warn">人聚焦：定义问题、争取资源、叫停错误路线。</div></div>
+          <div class="tier-now"><span class="mono-label">放在方案岗</span><p>定义团队的“方案评审标准”而不只是写方案；让 AI 对新场景做反方论证；把评审数据变成团队资产。</p></div>
+        </article>
+        <article class="tier tier-last">
+          <div class="tier-pay"><span>上亿级</span><small>极少数 · 路线决策者 · 资本/算力操盘人</small></div>
+          <div class="tier-role"><strong>AI 是决策沙盘</strong><p>推演多条技术路线的概率分布、算力消耗、竞品进度、监管风险；AI 不给最终下注，只给多维压力测试。</p><div class="tier-warn">收入本质：对“路线判断权”的期权对价，不是工资。</div></div>
+          <div class="tier-now"><span class="mono-label">现实提醒</span><p>不要拿这一档做职业计划。越往上，现金占比越低、股权和风险越高；全球真正这个量级的人极少。</p></div>
+        </article>
+      </div>
+    </div>
+
+    <div class="ai-arch reveal">
+      <div class="block-head"><span class="mono-label">工作台骨架 · 本地与远端怎么分工</span><h3>模型是耗材，路由、证据和审批才是资产。</h3></div>
+      <div class="diagram-scroll">
+        <svg viewBox="0 0 1160 470" role="img" aria-label="本地与远端 AI 工作台架构图：本地客户端负责任务与人工审批，经 LiteLLM 网关路由到 Ollama 本地模型或远端模型，所有产物落入 checkpoint、artifact、trace 与评测集">
+          <defs>
+            <marker id="archArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D9D4C7"/></marker>
+            <marker id="archArrowO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F26A3D"/></marker>
+          </defs>
+          <g font-family="SF Mono, ui-monospace, Menlo, monospace" font-size="10" fill="#9CA096" letter-spacing=".08em">
+            <text x="20" y="24">LOCAL CLIENT</text><text x="308" y="24">MODEL GATEWAY</text><text x="608" y="24">INFERENCE</text><text x="900" y="24">EVIDENCE &amp; STATE</text>
+          </g>
+          <line x1="20" y1="36" x2="1140" y2="36" stroke="#3B4038"/>
+          <!-- client column -->
+          <rect x="20" y="64" width="220" height="86" rx="10" fill="#1B1F1B" stroke="#4A5047"/>
+          <text x="38" y="92" font-family="PingFang SC, sans-serif" font-size="16" font-weight="600" fill="#F3F0E8">任务单 / 材料</text>
+          <text x="38" y="116" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#A9ADA4">脱敏 brief · 平面图 · 清单</text>
+          <text x="38" y="136" font-family="SF Mono, monospace" font-size="10" fill="#F26A3D">project_id + input_hash</text>
+          <rect x="20" y="174" width="220" height="86" rx="10" fill="#1B1F1B" stroke="#4A5047"/>
+          <text x="38" y="202" font-family="PingFang SC, sans-serif" font-size="16" font-weight="600" fill="#F3F0E8">人工审批台</text>
+          <text x="38" y="226" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#A9ADA4">通过 / 退回 + 理由 + diff</text>
+          <text x="38" y="246" font-family="SF Mono, monospace" font-size="10" fill="#F26A3D">interrupt / resume</text>
+          <rect x="20" y="284" width="220" height="100" rx="10" fill="#1B1F1B" stroke="#4A5047"/>
+          <text x="38" y="312" font-family="PingFang SC, sans-serif" font-size="16" font-weight="600" fill="#F3F0E8">客户端 UI</text>
+          <text x="38" y="336" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#A9ADA4">切换任务 · 看日志 · 对比版本</text>
+          <text x="38" y="358" font-family="SF Mono, monospace" font-size="10" fill="#9CA096">本地浏览器 / 桌面端</text>
+          <!-- gateway -->
+          <rect x="308" y="64" width="230" height="320" rx="12" fill="#1B1F1B" stroke="#F26A3D" stroke-width="1.3"/>
+          <text x="328" y="96" font-family="SF Mono, monospace" font-size="11" fill="#F26A3D">LiteLLM · OpenAI-compatible</text>
+          <rect x="328" y="116" width="190" height="58" rx="8" fill="#252A24" stroke="#454B42"/>
+          <text x="344" y="140" font-family="PingFang SC, sans-serif" font-size="14" fill="#F3F0E8">extract-local</text>
+          <text x="344" y="160" font-family="PingFang SC, sans-serif" font-size="11.5" fill="#A9ADA4">结构化抽取 · 不出本机</text>
+          <rect x="328" y="190" width="190" height="58" rx="8" fill="#252A24" stroke="#454B42"/>
+          <text x="344" y="214" font-family="PingFang SC, sans-serif" font-size="14" fill="#F3F0E8">review-remote</text>
+          <text x="344" y="234" font-family="PingFang SC, sans-serif" font-size="11.5" fill="#A9ADA4">红队评审 · 超时回退</text>
+          <rect x="328" y="264" width="190" height="58" rx="8" fill="#252A24" stroke="#454B42"/>
+          <text x="344" y="288" font-family="PingFang SC, sans-serif" font-size="14" fill="#F3F0E8">judge-remote</text>
+          <text x="344" y="308" font-family="PingFang SC, sans-serif" font-size="11.5" fill="#A9ADA4">批量评分 · 回归对比</text>
+          <text x="328" y="356" font-family="SF Mono, monospace" font-size="10" fill="#9CA096">timeout · retry · fallback · spend</text>
+          <!-- local model -->
+          <rect x="608" y="64" width="250" height="140" rx="12" fill="#1B1F1B" stroke="#5E8C74"/>
+          <text x="628" y="94" font-family="PingFang SC, sans-serif" font-size="16" font-weight="600" fill="#F3F0E8">Ollama · 本机</text>
+          <text x="628" y="118" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#A9ADA4">qwen2.5-coder:7b / 你的模型</text>
+          <text x="628" y="142" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#A9ADA4">原始资料不出内网</text>
+          <text x="628" y="174" font-family="SF Mono, monospace" font-size="10" fill="#8FC3A5">localhost:11434/v1</text>
+          <!-- remote -->
+          <rect x="608" y="238" width="250" height="146" rx="12" fill="#1B1F1B" stroke="#4F6F8F"/>
+          <text x="628" y="268" font-family="PingFang SC, sans-serif" font-size="16" font-weight="600" fill="#F3F0E8">远端模型 API</text>
+          <text x="628" y="292" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#A9ADA4">只接收脱敏摘要与结构化字段</text>
+          <text x="628" y="316" font-family="PingFang SC, sans-serif" font-size="12.5" fill="#A9ADA4">主模型 + backup 模型</text>
+          <text x="628" y="350" font-family="SF Mono, monospace" font-size="10" fill="#9CB6CF">需要凭证 / 受数据出境约束</text>
+          <!-- evidence -->
+          <rect x="900" y="64" width="240" height="78" rx="10" fill="#1B1F1B" stroke="#2F342D"/>
+          <text x="918" y="92" font-family="PingFang SC, sans-serif" font-size="14.5" font-weight="600" fill="#F3F0E8">checkpoint</text>
+          <text x="918" y="116" font-family="PingFang SC, sans-serif" font-size="12" fill="#A9ADA4">SQLite / Postgres · 每节点落盘</text>
+          <rect x="900" y="154" width="240" height="78" rx="10" fill="#1B1F1B" stroke="#2F342D"/>
+          <text x="918" y="182" font-family="PingFang SC, sans-serif" font-size="14.5" font-weight="600" fill="#F3F0E8">artifacts</text>
+          <text x="918" y="206" font-family="PingFang SC, sans-serif" font-size="12" fill="#A9ADA4">v1 / v2 · approval.json · diff</text>
+          <rect x="900" y="244" width="240" height="78" rx="10" fill="#1B1F1B" stroke="#2F342D"/>
+          <text x="918" y="272" font-family="PingFang SC, sans-serif" font-size="14.5" font-weight="600" fill="#F3F0E8">trace</text>
+          <text x="918" y="296" font-family="PingFang SC, sans-serif" font-size="12" fill="#A9ADA4">模型 · 耗时 · token · 成本 · 路由</text>
+          <rect x="900" y="334" width="240" height="78" rx="10" fill="#1B1F1B" stroke="#2F342D"/>
+          <text x="918" y="362" font-family="PingFang SC, sans-serif" font-size="14.5" font-weight="600" fill="#F3F0E8">evals</text>
+          <text x="918" y="386" font-family="PingFang SC, sans-serif" font-size="12" fill="#A9ADA4">20 份 brief · 断言 · 版本对比</text>
+          <!-- arrows -->
+          <g stroke="#D9D4C7" stroke-width="1.4" fill="none" marker-end="url(#archArrow)">
+            <path d="M240 107 H302"/>
+            <path d="M240 217 H280 V142 H302"/>
+            <path d="M538 145 H572 V118 H602"/>
+            <path d="M538 219 H572 V292 H602"/>
+            <path d="M240 330 H280 V330 H302"/>
+            <path d="M858 134 H880 V103 H894"/>
+            <path d="M858 292 H880 V193 H894"/>
+          </g>
+          <path d="M858 180 H876 V373 H894" stroke="#F26A3D" stroke-width="1.4" fill="none" stroke-dasharray="5 5" marker-end="url(#archArrowO)"/>
+          <text x="726" y="446" text-anchor="middle" font-family="PingFang SC, sans-serif" font-size="12" fill="#9CA096">同一份输入哈希贯穿任务、路由、审批和产物；重跑不产生第二份终版。</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="ai-kit reveal">
+      <div class="kit-card">
+        <div class="kit-head"><span class="mono-label">可以直接搬 · 1</span><h3>方案评审 Eval 评分卡</h3></div>
+        <table class="rubric-table">
+          <thead><tr><th>维度</th><th>权重</th><th>什么算过</th></tr></thead>
+          <tbody>
+            <tr><td>约束可追溯</td><td>25</td><td>关键约束能指回原始材料；编造数字直接判失败</td></tr>
+            <tr><td>需求分对类</td><td>15</td><td>痛点 / 方案诉求 / 偏好 / 伪需求分开</td></tr>
+            <tr><td>可行性与边界</td><td>20</td><td>明确接 / 不接 / 有条件接，写清额外代价</td></tr>
+            <tr><td>风险覆盖</td><td>20</td><td>安全、节拍、环境、集成、验收五类都有</td></tr>
+            <tr><td>验收可测</td><td>20</td><td>每条指标有起止点、样本量、时长、异常处理</td></tr>
+          </tbody>
+        </table>
+        <p class="kit-note">一票否决：编造现场数据 · 安全结论无依据 · 承诺“100% 替代人工”。先人工标 10 份，再调权重。</p>
+      </div>
+      <div class="kit-card">
+        <div class="kit-head"><span class="mono-label">可以直接搬 · 2</span><h3>红队评审 Prompt</h3><button class="copy-btn copy-dark" data-copy-target="redteamPrompt" type="button">复制</button></div>
+        <pre class="prompt-block" id="redteamPrompt">你是机器人方案评审的红队。只做四件事，不要重写方案：
+1. 找出没有出处的数字、现场事实和客户承诺；
+2. 找出被忽略的硬约束（安全、通道、网络、节拍、接口）；
+3. 找出无法验收的指标（没有样本量、起止点或异常处理）；
+4. 写最坏情况：如果这条成立，项目会在哪一步失败？
+输出表格：问题 | 原文引用 | 为什么危险 | 最小补证动作 | 严重度（阻断/高/中）。</pre>
+        <p class="kit-note">让 AI 站到方案对立面，而不是附和你。先审“能不能落地”，再谈“写得好不好”。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 WORKBENCH -->
+  <section class="section" id="workbench">
+    <div class="section-head reveal">
+      <div class="section-index"><span>04</span><em>WORKBENCH</em></div>
+      <div class="section-title">
+        <p class="kicker">GitHub 工作台 · 20 个可运行项目</p>
+        <h2>别重新造轮子。<br>先看清谁解决了<span class="hl">哪一段</span>。</h2>
+      </div>
+      <p class="section-lede">目标不是收藏 20 个仓库，而是拼出自己的工作台：本地客户端管任务与审批，远程/本地模型按任务路由，运行过程看得见，超时和退回不丢产物。</p>
+    </div>
+
+    <div class="method-grid reveal">
+      <div class="sample-task">
+        <div class="sample-head"><span class="mono-label">统一样题 · 用于所有项目评分</span><span class="sample-chip">脱敏样本</span></div>
+        <h3>机加车间夜间巡检与越界告警：方案评审包</h3>
+        <div class="sample-cols">
+          <div><span class="sc-label">输入</span><ul><li>客户访谈纪要（含矛盾口径）</li><li>6000㎡ 平面图 + 12 张现场照片</li><li>设备/门禁清单、近 6 个月 37 条告警</li><li>预算 80 万、期望 30 天上线</li></ul></div>
+          <div><span class="sc-label">交付物</span><ul><li>带出处的现场约束清单</li><li>需求分类 + 可行性结论与边界</li><li>风险清单（概率/影响/触发信号/预案）</li><li>POC 验收标准 + 追问清单</li></ul></div>
+          <div><span class="sc-label">通过标准</span><ul><li>关键约束可回溯，不编造现场数据</li><li>至少识别 3 个伪需求/偏好并给替代路径</li><li>明确接 / 不接 / 有条件接</li><li>验收指标可测；人工 15 分钟内可审完</li></ul></div>
+        </div>
+        <div class="sample-foot"><span>完整脱敏样本</span><a href="sample/site-brief.md">sample/site-brief.md ↗</a><span class="sample-foot-note">同一输入 · 同一通过标准 · 同一评分表</span></div>
+      </div>
+      <aside class="method-card">
+        <span class="mono-label">怎么排的 · 2026-12-15 检索</span>
+        <h3>分数 = 业务适配 40 + 协同 30 + 追踪恢复 20 + 维护许可 10</h3>
+        <ul class="method-list">
+          <li><strong>业务适配 40</strong><span>能否承接统一样题中的一段：抽取、判断、评审、审批、归档。</span></li>
+          <li><strong>本地与远程协同 30</strong><span>客户端/推理在哪里跑；本地与远端模型能否并存；手动切换、按任务路由还是多智能体协作。</span></li>
+          <li><strong>运行追踪与恢复 20</strong><span>运行历史、checkpoint、超时重试、人工退回、恢复后是否重复执行。</span></li>
+          <li><strong>维护与许可 10</strong><span>2026-12-15 仍活跃、有发布版本、许可证清楚、文档可用。</span></li>
+        </ul>
+        <p class="method-note">Stars 只作同分参考，不计入总分。合并同一项目的重复仓库；排除已归档仓库（如旧 AutoGen、Roo Code、Flowise）。完整查询词、版本号与源码链接见工作台详情和 <a href="docs/deep-brief.md">研究底稿</a>。</p>
+      </aside>
+    </div>
+
+    <div class="spotlight reveal" aria-label="排名前三">
+      <div class="spotlight-head"><span class="mono-label">排名前三 · 先试这三个</span><span class="spotlight-note">#1 流程骨架 · #2 状态与恢复 · #3 可视化全家桶</span></div>
+      <div class="spotlight-grid" id="spotlightGrid"></div>
+      <div class="shot-gallery reveal" id="shotGallery" aria-label="官方界面截图"></div>
+    </div>
+
+    <div class="workbench-toolbar reveal">
+      <div class="search-wrap"><label class="sr-only" for="projectSearch">搜索项目、类别或用途</label><input id="projectSearch" type="search" placeholder="搜项目 / 类别 / 用途，例如：审批、本地、超时…" autocomplete="off"><span class="search-count" id="searchCount"></span></div>
+      <div class="filter-chips" id="filterChips" role="group" aria-label="按类别筛选"></div>
+      <div class="sort-wrap"><label for="sortSelect" class="sr-only">排序方式</label><select id="sortSelect"><option value="total">按总分</option><option value="business">按业务适配</option><option value="trace">按追踪与恢复</option></select></div>
+    </div>
+    <div class="table-wrap reveal">
+      <table class="rank-table" id="rankTable">
+        <thead><tr><th>#</th><th>项目 / 它承接的那一步</th><th>类别</th><th class="num">业务 /40</th><th class="num">协同 /30</th><th class="num">追踪 /20</th><th class="num">维护 /10</th><th class="num">总分</th><th>证据</th></tr></thead>
+        <tbody id="rankBody"></tbody>
+      </table>
+      <p class="table-empty" id="tableEmpty" hidden>没有匹配项。换个关键词，或点“全部”。</p>
+    </div>
+    <div class="stack-note reveal">
+      <span class="mono-label">如果要拼成一套自己的</span>
+      <p><strong>Archon 管流程与审批</strong>（把评审 SOP 写成 YAML）　+　<strong>LangGraph 管细粒度状态与恢复</strong>（本地抽取、远端评审、超时/退回）　+　<strong>LiteLLM 管模型路由</strong>（本地/远端别名与回退）　+　<strong>Promptfoo / Langfuse 留证据</strong>。Dify 和 n8n 是“想少写代码”的整包替代；不必全装。</p>
+    </div>
+  </section>
+
+  <!-- 05 BRANCHES -->
+  <section class="section section-alt" id="branches">
+    <div class="section-head reveal">
+      <div class="section-index"><span>05</span><em>BRANCHES</em></div>
+      <div class="section-title">
+        <p class="kicker">分支演练 · 同一份样本</p>
+        <h2>看什么会丢，<br>什么<span class="hl">不会丢</span>。</h2>
+      </div>
+      <p class="section-lede">正常执行只是及格线。真正决定工作台能不能用的，是模型超时和人工退回之后：产物还在不在，会不会重复执行，人能不能看懂发生了什么。</p>
+    </div>
+
+    <div class="lane-overview reveal" aria-label="三条路径总图">
+      <div class="lane-head"><span class="mono-label">总图 · 三条路径</span><span class="lane-legend"><i class="lg-done"></i>完成 <i class="lg-warn"></i>回退 <i class="lg-bad"></i>退回 <i class="lg-pending"></i>待处理</span></div>
+      <div class="lane lane-ok">
+        <div class="lane-label"><strong>正常执行</strong><span>约 7 分 29 秒</span></div>
+        <div class="lane-flow">
+          <span class="ln done">分配</span><i>→</i><span class="ln done">本地抽取</span><i>→</i><span class="ln done">远端评审</span><i>→</i><span class="ln human">人工批准</span><i>→</i><span class="ln final">导出 v1</span>
+        </div>
+        <div class="lane-result">幂等键防重复导出</div>
+      </div>
+      <div class="lane lane-warn">
+        <div class="lane-label"><strong>模型超时</strong><span>45s 触发</span></div>
+        <div class="lane-flow">
+          <span class="ln done">分配</span><i>→</i><span class="ln done">本地抽取<br><small>保留</small></span><i>→</i><span class="ln warn">远端超时<br><small>只重试当前节点</small></span><i>→</i><span class="ln warn">回退 backup</span><i>→</i><span class="ln human">人工批准</span><i>→</i><span class="ln final">导出 v1</span>
+        </div>
+        <div class="lane-result">不重跑前序，不重复计费</div>
+      </div>
+      <div class="lane lane-bad">
+        <div class="lane-label"><strong>人工退回</strong><span>保留 v1</span></div>
+        <div class="lane-flow">
+          <span class="ln done">分配</span><i>→</i><span class="ln done">抽取 v1</span><i>→</i><span class="ln done">评审 v1</span><i>→</i><span class="ln bad">人工退回<br><small>写理由</small></span><i>→</i><span class="ln pending">补证重跑<br><small>只改受影响段</small></span><i>→</i><span class="ln pending">v2 待审</span>
+        </div>
+        <div class="lane-result">未批准不生成终版</div>
+      </div>
+    </div>
+
+    <div class="simulator reveal" id="simulator">
+      <div class="sim-head">
+        <div><span class="mono-label">可交互演练 · 点击路径或逐步播放</span><h3 id="simTitle">正常执行</h3></div>
+        <div class="sim-tabs" role="tablist" aria-label="选择演练路径">
+          <button role="tab" aria-selected="true" data-scenario="normal" class="sim-tab is-active" type="button">正常执行</button>
+          <button role="tab" aria-selected="false" data-scenario="timeout" class="sim-tab" type="button">模型超时</button>
+          <button role="tab" aria-selected="false" data-scenario="reject" class="sim-tab" type="button">人工退回</button>
+        </div>
+      </div>
+      <div class="sim-body">
+        <div class="sim-main">
+          <div class="sim-meta"><span>run_id <code id="simRunId">patrol-7f3a</code></span><span>状态 <strong id="simStatus">已交付 · v1</strong></span></div>
+          <ol class="sim-track" id="simTrack" aria-label="执行步骤"></ol>
+          <div class="sim-controls">
+            <button class="sim-btn" id="simPrev" type="button">← 上一步</button>
+            <button class="sim-btn sim-btn-primary" id="simPlay" type="button">▶ 自动播放</button>
+            <button class="sim-btn" id="simNext" type="button">下一步 →</button>
+            <button class="sim-btn sim-btn-quiet" id="simReset" type="button">重置</button>
+            <span class="sim-progress" id="simProgress">1 / 5</span>
+          </div>
+          <div class="sim-detail" id="simDetail" aria-live="polite"></div>
+        </div>
+        <aside class="sim-side">
+          <div class="log-panel"><div class="log-head"><span>运行日志</span><span class="mono-label" id="simTime">0.0s</span></div><pre id="simLog"></pre></div>
+          <div class="ledger-panel"><div class="log-head"><span>产物账本</span><span class="mono-label">按版本保留</span></div><ul id="simLedger"></ul></div>
+          <div class="guarantee" id="simGuarantee"></div>
+        </aside>
+      </div>
+      <div class="sim-summary" id="simSummary"></div>
+    </div>
+
+    <div class="video-card reveal" id="videoCard">
+      <div class="video-copy"><span class="mono-label">30 秒看懂 · 三条路径怎么走</span><h3>不是“模型答对了就结束”，<br>是“出事之后还能接着做”。</h3><p>演示录屏来自本页交互演练，展示同一 run 在正常、超时、退回三种情况下的状态变化与产物保留。如果视频未加载，直接操作上方演练即可。</p></div>
+      <div class="video-wrap"><video id="branchVideo" controls muted loop playsinline preload="metadata" poster="assets/img/branch-poster.jpg"><source src="assets/video/branch-demo.mp4" type="video/mp4">你的浏览器不支持 HTML5 视频。</video><span class="video-cap">录屏 · 本站交互演练 · 无配音</span></div>
+    </div>
+
+    <div class="rules reveal">
+      <div class="block-head"><span class="mono-label">移植到你的工作台 · 6 条硬规则</span><h3>让恢复变成机制，不是运气。</h3></div>
+      <ol class="rule-list">
+        <li><span>01</span><div><strong>先落产物，再等人</strong><p>每个节点完成就写 artifact 和 checkpoint；人工审批时看的必须是已落盘的版本，不是内存里的草稿。</p></div></li>
+        <li><span>02</span><div><strong>run_id = 项目 + 输入哈希</strong><p>同一份输入永远得到同一个 run_id 与幂等键；网络重试、重复点击、重复审批都只返回同一结果。</p></div></li>
+        <li><span>03</span><div><strong>超时只重试当前节点</strong><p>已完成的节点从 checkpoint 加载；fallback 模型必须写进日志，并在审批界面可见。</p></div></li>
+        <li><span>04</span><div><strong>退回是路由，不是删除</strong><p>人工拒绝后生成补证清单，回到受影响的节点；v1、diff、拒绝理由全部保留。</p></div></li>
+        <li><span>05</span><div><strong>未批准不写终版</strong><p>终版目录只接受审批通过的写操作；导出与审批状态在同一事务里完成，或由幂等键兜底。</p></div></li>
+        <li><span>06</span><div><strong>把路由和人工修改记成数据</strong><p>实际模型、耗时、fallback、人工改了哪几处，都进 trace；下一次选模型和改 prompt 靠这些数据。</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 06 MODELS -->
+  <section class="section" id="models">
+    <div class="section-head reveal">
+      <div class="section-index"><span>06</span><em>CHECK</em></div>
+      <div class="section-title">
+        <p class="kicker">核对 · 第一性原理七问与 20 个思维模型</p>
+        <h2>先问“这事成不成立”，<br>再问“页面好不好看”。</h2>
+      </div>
+      <p class="section-lede">这一节用 7 个问题检查整站的方向，再用 20 个思维模型逐项核对内容覆盖；缺的地方补了 4 个更适合本主题的辅助模型。</p>
+    </div>
+
+    <div class="seven-q reveal">
+      <div class="block-head"><span class="mono-label">第一性原理 · 七个问题</span><h3>问题：怎样让机器人方案工程师的知识，变成可验证的付费价值？</h3></div>
+      <div class="q-list">
+        <details class="q-item" open><summary><span>01</span>哪些是行业惯例？哪些只是历史习惯？</summary><div class="q-body"><p><strong>可保留的惯例</strong>：现场踏勘、FAT/SAT、FMEA、节拍测量、验收标准写进合同、ROI/TCO 测算、安全风险评估。它们对应真实的物理与合同风险。</p><p><strong>可能只是习惯</strong>：方案必须从 80 页模板开始、评审必须开大会、所有非标需求都先丢给研发评估、文档越厚越专业、销售先承诺再让方案兜底、按工时而不是按风险/收益定价。判断标准：删掉它，结果会变差吗？不会就是习惯。</p></div></details>
+        <details class="q-item"><summary><span>02</span>这件事的基础构成单元是什么？成本多少？哪里存在高额溢价？</summary><div class="q-body"><p><strong>基础单元</strong>：一条可追溯的现场约束、一个可测的验收指标、一个已关闭的风险、一份可复用的资产。基础成本（按项目校准）：现场调研 0.5–2 人日、方案初稿 1–3 人日、评审 2–4 小时、POC 验证 1–2 天。</p><p><strong>高溢价不在“写文档”</strong>，在四件事：复杂非标能不能接的判断、跨方预期对齐、验收与安全边界设计、把单点经验做成可复用能力。它们减少的是大额不确定性，所以公司愿意付溢价。</p></div></details>
+        <details class="q-item"><summary><span>03</span>需求是谁的？原始问题还在吗？哪些可以直接删掉？什么时候才上工具？</summary><div class="q-body"><p>真正需求属于业务：拿到高价值订单、少返工、快培养人。不是“我要一个好看的网站”。原始问题仍然存在：经验在个人脑子里、评审靠人盯、同类坑反复踩。</p><p><strong>先删</strong>：重复的理论文章、漂亮但不可执行的框架、与决策无关的模型介绍、超过 3 层的导航。<strong>保留</strong>：判断题、检查表、模板、反例、证据链。顺序是先用最小页面 + 5 份真实案例验证，再上自动化；当同一动作每周重复 ≥3 次、且有明确判分标准时，才值得上工具。</p></div></details>
+        <details class="q-item"><summary><span>04</span>如果规模极大，问题还存在吗？从零重做我会怎么做？</summary><div class="q-body"><p>规模大时瓶颈不是页面数量，而是知识新鲜度和检索命中。需要每条结论带来源、版本、失效日期；模板与项目数据分离；评审记录回流；权限与脱敏。否则越大越误导。</p><p><strong>从零重做</strong>：只做一个决策页（这单能不能接）+ 一份可复制评审包 + 20 个一手证据源；跑通 5 个真实项目后，再接自动化和多智能体。先做窄，不做全。</p></div></details>
+        <details class="q-item"><summary><span>05</span>我的护城河是静态资源还是迭代与交付能力？对手抄我怎么办？</summary><div class="q-body"><p>静态文档会被抄，框架也会过时。真正难抄的是：真实项目复盘数据、客户现场隐性约束、经过验证的模板与评分集、团队使用习惯和协作网络。</p><p>策略：公开方法论和框架，保留脱敏案例库、失败记录、评分集和每周迭代；对手抄页面没关系，抄不走你下一周新增的失败案例和校准过的判断。</p></div></details>
+        <details class="q-item"><summary><span>06</span>目标只为赚钱还是创造价值？最坏结果是什么？有哪些不愿面对的坏消息？</summary><div class="q-body"><p>先创造可验证的价值，再收费。最坏结果：花两周做完没人用，或内容过时误导项目。能接受的前提是先用 5 个用户、1 个真实项目验证，不先投大工程。</p><p><strong>不愿面对的坏消息</strong>：目标用户可能只需要 3 张检查表，不需要知识库；维护成本可能高于收益；AI 生成内容会降低信任；很多页面只是“看起来专业”。不要被已经写了很多内容绑架——按验证结果删。</p></div></details>
+        <details class="q-item"><summary><span>07</span>优先砍掉哪 30% 冗余？驱动力是什么？危机来了怎么处理？</summary><div class="q-body"><p><strong>砍</strong>：重复理论、无出处的二手结论、不能执行的口号、对决策无影响的模型清单、超过 3 层的导航。<strong>留</strong>：判断题、模板、反例、验证数据、来源。</p><p><strong>驱动力</strong>：把不可见的判断变成可复用的资产，让方案工程师少踩坑、多拿单。<strong>危机处理</strong>：先保数据真实性和已有用户，停止扩功能，回到 5 个核心任务，公开说明哪些内容过期。</p></div></details>
+      </div>
+      <div class="q-action"><span class="mono-label">结论 &amp; 行动</span><ol><li>本周找 5 个目标用户，先跑第 08 页的 D（一页纸对照）和 A（45 分钟任务）。</li><li>选 1 个在途项目做 B（影子测试）；不通过就砍，不扩站。</li><li>每条结论补来源、日期、责任人；每季度删 30% 没人用的内容。</li></ol></div>
+    </div>
+
+    <div class="models-block reveal">
+      <div class="block-head"><span class="mono-label">20 个指定模型 · 逐项核对</span><h3>每个模型落在哪一页，怎么用。</h3></div>
+      <div class="model-grid" id="modelGrid"></div>
+      <div class="supp-block">
+        <div class="supp-head"><span class="mono-label">补充 · 4 个更适合本主题的模型</span><p>不是凑数：它们直接约束机器人方案的判断方式。</p></div>
+        <div class="supp-grid" id="suppGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 TRAPS -->
+  <section class="section section-alt" id="traps">
+    <div class="section-head reveal">
+      <div class="section-index"><span>07</span><em>TRAPS</em></div>
+      <div class="section-title">
+        <p class="kicker">避坑 · 转型期的 20 个陷阱</p>
+        <h2>有些努力不涨价值，<br>只会让你更<span class="hl">忙</span>。</h2>
+      </div>
+      <p class="section-lede">这 20 条默认适用于“游戏交互 → 机器人方案 / 座舱 HMI”的转型期。把“作品集”替换成你当前的主线交付物即可；核心是别让准备、分析和焦虑替代真实行动。</p>
+    </div>
+    <div class="trap-top reveal">
+      <div class="trap-rule"><span class="mono-label">本月唯一优先级 · 写在显眼处</span><p id="trapRuleText">本周五前完成并投递 3 个案例；达到标准就开始投，不再优化。</p><button class="copy-btn" data-copy-target="trapRuleText" type="button">复制</button></div>
+      <div class="trap-stats"><span><strong>20</strong>个陷阱</span><span><strong>4</strong>类场景</span><span><strong>1</strong>条规则：用行动打断分析</span></div>
+    </div>
+    <div class="trap-groups reveal" id="trapGroups"></div>
+  </section>
+
+  <!-- 08 VALIDATION -->
+  <section class="section section-validation" id="validation">
+    <div class="section-head reveal">
+      <div class="section-index"><span>08</span><em>VALIDATE</em></div>
+      <div class="section-title">
+        <p class="kicker">最后一页 · 怎么证明它有用</p>
+        <h2>别问“感觉怎么样”。<br>用 5 套方案<span class="hl">验证它</span>。</h2>
+      </div>
+      <p class="section-lede">这一页不写进正文：它只回答三件事——这个网站的价值、有效性和必要性如何验证。五套方案覆盖有效性、价值与必要性；先跑最便宜的，失败就砍。</p>
+    </div>
+
+    <div class="validation-app reveal">
+      <div class="val-tabs" id="valTabs" role="tablist" aria-label="五套验证方案"></div>
+      <div class="val-detail" id="valDetail" aria-live="polite"></div>
+    </div>
+
+    <div class="val-compare reveal">
+      <div class="block-head"><span class="mono-label">五套方案 · 一页对照</span><h3>时间不够，先跑哪一套？</h3></div>
+      <div class="table-wrap">
+        <table class="val-table">
+          <thead><tr><th>方案</th><th>验证什么</th><th>样本 / 周期</th><th>成本</th><th>证据强度</th><th>不通过就…</th></tr></thead>
+          <tbody>
+            <tr><td><strong>A</strong> 45 分钟任务对照</td><td>有效性</td><td>6–8 人 / 2 天</td><td>0 元</td><td>中</td><td>内容没进入动作，改任务与模板</td></tr>
+            <tr><td><strong>B</strong> 真实项目影子测试</td><td>价值</td><td>1 个项目 / 2 周</td><td>0 元</td><td>强</td><td>没有提前发现风险，删掉对应模块</td></tr>
+            <tr><td><strong>C</strong> 30 天资产复用审计</td><td>复利 / 必要性</td><td>3–8 人 / 4 周</td><td>低</td><td>中</td><td>只是个人笔记，不叫团队资产</td></tr>
+            <tr><td><strong>D</strong> 简化替代对照</td><td>必要性（杀站测试）</td><td>6–8 人 / 1 天</td><td>0 元</td><td>中</td><td>一页纸打平就砍站，保留 A4</td></tr>
+            <tr><td><strong>E</strong> 需求与付费信号</td><td>需求 / 商业化</td><td>20 人 / 1 周</td><td>0–小额</td><td>中偏弱</td><td>只有口头称赞，停止扩功能</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="val-recommend reveal">
+      <div class="rec-card rec-main">
+        <span class="mono-label">推荐顺序 · 最省时间</span>
+        <div class="rec-flow"><span class="rec-step"><b>D</b><small>1 天 · 先证明不是“一页纸就够”</small></span><i>→</i><span class="rec-step"><b>A</b><small>2 天 · 证明真的更有效</small></span><i>→</i><span class="rec-step"><b>B</b><small>2 周 · 证明在真实项目值钱</small></span><i>→</i><span class="rec-step"><b>C</b><small>4 周 · 看是否形成复利</small></span><i>→</i><span class="rec-step"><b>E</b><small>需要收费前再做</small></span></div>
+        <p><strong>如果只有 2 小时</strong>：找 2 个同事，拿同一份 brief，一人用本站、一人用你压缩的一页 A4，15 分钟出“接不接 + 3 条风险 + 2 条验收”，然后对比。打平就说明站该砍。</p>
+      </div>
+      <div class="rec-card">
+        <span class="mono-label">先做 10 分钟数据抽检</span>
+        <ul class="check-list">
+          <li>随机点 5 个 GitHub 链接，确认仓库、版本 tag、源码路径都能打开。</li>
+          <li>随机抽 3 个项目的四项评分，按本页权重重新加总，分差应在 ±5 内。</li>
+          <li>随机抽 2 条安全/标准相关表述，确认没有把建议写成认证结论。</li>
+          <li>抽 1 个试跑指令，确认输入、动作、通过条件三件事齐全。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPENDIX -->
+  <section class="section appendix" id="appendix">
+    <div class="appendix-grid reveal">
+      <div>
+        <span class="mono-label">底稿 · 不是二手总结</span>
+        <h2>这一页背后的东西，<br>都摊开给你看。</h2>
+        <p>专家会先看一手素材：现行标准、现场记录、合同/验收条款、事故与变更单、真实运行日志；再用风险评估、FAT/SAT 协议、评测集和版本化产物去交叉验证。不是“看了一些文章后总结”。</p>
+        <p>本站把同样的原则用在研究上：每个 GitHub 项目锁版本、给源码/文档证据、标核验状态；没有实测的就写“未验证”，不拿截图当跑通。</p>
+      </div>
+      <div class="doc-links">
+        <a href="docs/deep-brief.md"><span>01</span><div><strong>深度研究底稿</strong><small>专家会做什么 · 一手素材 · 方法工具 · 客观依据 · 重写后的 brief</small></div><i>↗</i></a>
+        <a href="docs/github-research.md"><span>02</span><div><strong>GitHub 核验记录</strong><small>检索日期、查询词、评分明细、20 项证据与版本</small></div><i>↗</i></a>
+        <a href="docs/test-report.md"><span>03</span><div><strong>本地试跑报告</strong><small>实际模型、耗时、人工修改、超时/退回结果与未验证项</small></div><i>↗</i></a>
+        <a href="docs/validation.md"><span>04</span><div><strong>验证手册</strong><small>5 套方案的执行脚本、记录表与判定规则</small></div><i>↗</i></a>
+      </div>
+    </div>
+    <div class="sources reveal">
+      <span class="mono-label">参考与边界</span>
+      <p>机器人现场安全与合规以现行标准、当地法规和持证评估为准（如 ISO 12100、ISO 10218-1/-2:2025、ISO 3691-4 等）；本站内容是工作底稿，不构成安全认证或法律意见。GitHub 数据为 2026-12-15 快照，版本与许可可能变化，使用前请再次核对。截图来自各项目公开仓库，仅用于说明界面与机制，版权归原项目所有。</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="2.5" y="2.5" width="23" height="23" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 19.5 19.5 8M8 9.5h7M13 19.5h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8.2" cy="19.2" r="2.1" fill="currentColor"/></svg></span><div><strong>现场之间</strong><small>FIELDWORK · 机器人产品方案工程师工作底稿</small></div></div>
+    <p class="footer-line">把现场的约束，翻译成可交付的方案、可复用的产品和可验证的价值。</p>
+    <div class="footer-meta"><span>研究快照 2026-12-15</span><span>本地试跑：Ollama qwen2.5-coder:7b</span><a href="#top">回到顶部 ↑</a></div>
+  </div>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div class="modal" id="projectModal" aria-hidden="true">
+  <div class="modal-backdrop" data-modal-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <div class="modal-bar"><span class="mono-label" id="modalRank">#01 / WORKBENCH</span><button class="modal-close" data-modal-close type="button" aria-label="关闭详情"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></div>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

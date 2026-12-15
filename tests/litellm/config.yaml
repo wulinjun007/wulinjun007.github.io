@@ -1,0 +1,27 @@
+# LiteLLM proxy 配置示例
+# 启动：litellm --config tests/litellm/config.yaml --port 4000
+# 远端凭证通过环境变量提供，不要把 key 写进文件。
+model_list:
+  - model_name: extract-local
+    litellm_params:
+      model: ollama_chat/qwen2.5-coder:7b
+      api_base: http://127.0.0.1:11434
+  - model_name: review-remote
+    litellm_params:
+      model: os.environ/REVIEW_REMOTE_MODEL   # 例如 openai/gpt-4.1-mini
+      api_key: os.environ/REVIEW_REMOTE_API_KEY
+      api_base: os.environ/REVIEW_REMOTE_API_BASE
+  - model_name: review-backup
+    litellm_params:
+      model: ollama_chat/qwen2.5-coder:7b
+      api_base: http://127.0.0.1:11434
+
+router_settings:
+  routing_strategy: simple-shuffle
+  timeout: 45
+  num_retries: 1
+  fallbacks:
+    - review-remote: ["review-backup"]
+
+litellm_settings:
+  drop_params: true

@@ -1,0 +1,264 @@
+{
+  "generated_at": "2026-12-15T04:40:00+08:00",
+  "brief": "sample/site-brief.md",
+  "environment": {
+    "ollama": "0.40.22",
+    "model": "qwen2.5-coder:7b",
+    "langgraph": "1.3.3",
+    "python": "3.14.7",
+    "remote_model": "unverified: no remote API credentials in environment",
+    "human_approval": "simulated by test script (not a real person)"
+  },
+  "runs": {
+    "normal": {
+      "mode": "normal",
+      "thread_id": "patrol-7f3a-normal",
+      "first_interrupt_after_s": 59.13,
+      "elapsed_s": 59.13,
+      "outcome": "approved",
+      "version": 1,
+      "node_runs": {
+        "intake": 1,
+        "extract": 1,
+        "review": 1,
+        "human_gate": 1,
+        "export": 1
+      },
+      "model_calls": [
+        {
+          "model": "qwen2.5-coder:7b",
+          "elapsed_s": 26.39,
+          "eval_count": 523,
+          "prompt_tokens": 908,
+          "eval_duration_s": 26.27,
+          "tokens_per_s": 19.9,
+          "done_reason": "stop",
+          "stage": "extract",
+          "wall_s": 26.39
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "elapsed_s": 32.73,
+          "eval_count": 649,
+          "prompt_tokens": 1278,
+          "eval_duration_s": 32.63,
+          "tokens_per_s": 19.9,
+          "done_reason": "stop",
+          "stage": "review",
+          "wall_s": 32.73
+        }
+      ],
+      "fallback_used": false,
+      "checks": {
+        "extract_ran_once": true,
+        "human_gate_ran_once": true,
+        "final_v1_exists": true,
+        "duplicate_export_blocked": true,
+        "human_edit_applied": true
+      },
+      "duplicate_export": {
+        "written": false,
+        "idempotency_hit": true,
+        "files": [
+          "final/proposal.v1.md",
+          "final/proposal.v1.json"
+        ],
+        "key": "1210525c95d69315-v1",
+        "version": 1,
+        "idempotency_key_used": "1210525c95d69315"
+      },
+      "artifacts": [
+        "input/brief.sha256",
+        "constraints.v1.json",
+        "review.v1.json",
+        "proposal.draft.v1.md",
+        "diff.v1.patch",
+        "approval.v1.json",
+        "proposal.final.v1.md",
+        "final/proposal.v1.md",
+        "final/proposal.v1.json"
+      ]
+    },
+    "timeout": {
+      "mode": "timeout",
+      "thread_id": "patrol-7f3a-timeout",
+      "first_interrupt_after_s": 26.43,
+      "elapsed_s": 26.43,
+      "outcome": "approved",
+      "version": 1,
+      "node_runs": {
+        "intake": 1,
+        "extract": 1,
+        "review": 1,
+        "human_gate": 1,
+        "export": 1
+      },
+      "model_calls": [
+        {
+          "model": "qwen2.5-coder:7b",
+          "elapsed_s": 26.31,
+          "eval_count": 523,
+          "prompt_tokens": 908,
+          "eval_duration_s": 26.2,
+          "tokens_per_s": 20.0,
+          "done_reason": "stop",
+          "stage": "extract",
+          "wall_s": 26.31
+        },
+        {
+          "stage": "review",
+          "model": "qwen2.5-coder:7b",
+          "attempt": 1,
+          "status": "timeout",
+          "error": "TimeoutError",
+          "wall_s": 0.05
+        },
+        {
+          "stage": "review",
+          "model": "qwen2.5-coder:7b",
+          "attempt": 2,
+          "status": "timeout",
+          "error": "TimeoutError",
+          "wall_s": 0.05
+        },
+        {
+          "stage": "review",
+          "model": "rule-based-backup",
+          "status": "fallback_success",
+          "elapsed_s": 0.0
+        }
+      ],
+      "fallback_used": true,
+      "checks": {
+        "extract_ran_once": true,
+        "review_ran_once_with_fallback": true,
+        "fallback_visible_to_human": true,
+        "duplicate_export_blocked": true,
+        "final_v1_exists": true
+      },
+      "duplicate_export": {
+        "written": false,
+        "idempotency_hit": true,
+        "files": [
+          "final/proposal.v1.md",
+          "final/proposal.v1.json"
+        ],
+        "key": "1210525c95d69315-v1",
+        "version": 1,
+        "idempotency_key_used": "1210525c95d69315"
+      },
+      "artifacts": [
+        "input/brief.sha256",
+        "constraints.v1.json",
+        "review.v1.json",
+        "proposal.draft.v1.md",
+        "diff.v1.patch",
+        "approval.v1.json",
+        "proposal.final.v1.md",
+        "final/proposal.v1.md",
+        "final/proposal.v1.json"
+      ]
+    },
+    "reject": {
+      "mode": "reject",
+      "thread_id": "patrol-7f3a-reject",
+      "first_interrupt_after_s": 59.28,
+      "elapsed_s": 59.3,
+      "outcome": "approved",
+      "version": 2,
+      "node_runs": {
+        "intake": 1,
+        "extract": 1,
+        "review": 1,
+        "human_gate": 2,
+        "repair": 1,
+        "export": 1
+      },
+      "model_calls": [
+        {
+          "model": "qwen2.5-coder:7b",
+          "elapsed_s": 26.36,
+          "eval_count": 523,
+          "prompt_tokens": 908,
+          "eval_duration_s": 26.25,
+          "tokens_per_s": 19.9,
+          "done_reason": "stop",
+          "stage": "extract",
+          "wall_s": 26.36
+        },
+        {
+          "model": "qwen2.5-coder:7b",
+          "elapsed_s": 32.91,
+          "eval_count": 649,
+          "prompt_tokens": 1278,
+          "eval_duration_s": 32.81,
+          "tokens_per_s": 19.8,
+          "done_reason": "stop",
+          "stage": "review",
+          "wall_s": 32.91
+        }
+      ],
+      "fallback_used": false,
+      "checks": {
+        "v1_untouched_after_reject": true,
+        "v2_waiting_with_fallback": true,
+        "v1_final_absent_before_v2_approval": true,
+        "v1_still_untouched_after_v2_final": true,
+        "final_v1_absent": true,
+        "final_v2_exists": true,
+        "extract_ran_once": true,
+        "review_ran_once": true,
+        "human_gate_ran_twice": true,
+        "repair_ran_once": true
+      },
+      "duplicate_export": {
+        "written": false,
+        "idempotency_hit": true,
+        "files": [
+          "final/proposal.v2.md",
+          "final/proposal.v2.json"
+        ],
+        "key": "1210525c95d69315-v2",
+        "version": 2,
+        "idempotency_key_used": "1210525c95d69315"
+      },
+      "artifacts": [
+        "input/brief.sha256",
+        "constraints.v1.json",
+        "review.v1.json",
+        "proposal.draft.v1.md",
+        "approval.v1.rejected.json",
+        "repair.tasks.md",
+        "proposal.draft.v2.md",
+        "constraints.v2.json",
+        "diff.v2.patch",
+        "approval.v2.json",
+        "proposal.final.v2.md",
+        "final/proposal.v2.md",
+        "final/proposal.v2.json"
+      ]
+    },
+    "baseline": {
+      "model": {
+        "model": "qwen2.5-coder:7b",
+        "elapsed_s": 65.28,
+        "eval_count": 1277,
+        "prompt_tokens": 861,
+        "eval_duration_s": 61.61,
+        "tokens_per_s": 20.7,
+        "done_reason": "stop"
+      },
+      "elapsed_s": 65.28,
+      "file": "runs/langgraph/baseline_qwen25coder7b.md",
+      "chars": 2070,
+      "has_citation": true,
+      "has_poc": true,
+      "sections": [
+        "约束",
+        "风险",
+        "验收",
+        "追问"
+      ]
+    }
+  }
+}

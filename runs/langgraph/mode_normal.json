@@ -1,0 +1,123 @@
+{
+  "mode": "normal",
+  "thread_id": "patrol-7f3a-normal",
+  "first_interrupt_after_s": 59.13,
+  "first_gate": {
+    "what": "方案评审包 v1 等待审批",
+    "why": "涉及 100% 替代人工的承诺、30 天工期和 80 万预算边界，必须由方案负责人决定",
+    "recommendation": "有条件接：先做工时测量、安全初筛与接口清单，再锁工期",
+    "options": [
+      "approve（可附修改）",
+      "reject（必须写理由）"
+    ],
+    "version": 1,
+    "run_id": "patrol-7f3a-normal",
+    "review_verdict": "no-go",
+    "findings": 6,
+    "draft_head": "# 机加车间夜间巡检与越界告警 · 方案评审包（草稿）\n\n> 生成时间：2026-12-14T20:32:59+00:00 · 状态：待人工审批\n\n## 1. 结论（待审批）\n\n有条件接。先完成夜班巡更工时测量、现场安全初筛和接口清单，再锁范围与工期；POC 只验证可测项。\n\n## 2. 现场约束清单\n\n1. 两台机器人替代夜班保安，覆盖 6000 平米（出处：客户设备经理；类型：预算/工期/场地/网络/安全/作业/商务）\n2. 人机混行，必须保证安全（出处：客户 EHS；类型：安全/作业）\n3. 预算 80 万以内（出处：客户采购；类型：预算/工期/场地/网络/安全/作业/商务）\n4. 30 天上线（出处：客户采购；类型：预算/工期/场地/网络/安全/作业/商务）\n5. POC 两周，不行就换别家（出处：客户采购；类型：预算/工期/场地/网络/安全/作业/商务）\n6. 晚上 22:00 到 05:00 有叉车进出（出处：一线班长；类型：作业）\n7. B 区西侧 Wi-Fi 老掉线（出处：一线班长；类型：网络）\n8. A 区门口有 3 厘米门槛，机器人过得去吗？（出处：一线班长；类型：场地）\n9. 地上有时有切削液（出处：一线班长；类型：场地）\n10. 不能影响白天生产（出处：一线班长；类型：作业）\n11. 提交风险评估（出处：客户 EHS；类型：安全）\n\n## 3. 风险与评审意",
+    "fallback_used": false
+  },
+  "first_gate_version": 1,
+  "human_edits": [
+    {
+      "from": "当前按“不以 100% 替代为验收目标”处理，需先做工时测量与成本核算（待人工确认）。",
+      "to": "人工审批补充：不以 100% 替代为验收目标；先完成 5 个夜班巡更工时测量（22:00–05:00，含叉车混行时段），再评估替代比例。"
+    }
+  ],
+  "checks": {
+    "extract_ran_once": true,
+    "human_gate_ran_once": true,
+    "final_v1_exists": true,
+    "duplicate_export_blocked": true,
+    "human_edit_applied": true
+  },
+  "duplicate_export": {
+    "written": false,
+    "idempotency_hit": true,
+    "files": [
+      "final/proposal.v1.md",
+      "final/proposal.v1.json"
+    ],
+    "key": "1210525c95d69315-v1",
+    "version": 1,
+    "idempotency_key_used": "1210525c95d69315"
+  },
+  "elapsed_s": 59.13,
+  "outcome": "approved",
+  "version": 1,
+  "node_runs": {
+    "intake": 1,
+    "extract": 1,
+    "review": 1,
+    "human_gate": 1,
+    "export": 1
+  },
+  "model_calls": [
+    {
+      "model": "qwen2.5-coder:7b",
+      "elapsed_s": 26.39,
+      "eval_count": 523,
+      "prompt_tokens": 908,
+      "eval_duration_s": 26.27,
+      "tokens_per_s": 19.9,
+      "done_reason": "stop",
+      "stage": "extract",
+      "wall_s": 26.39
+    },
+    {
+      "model": "qwen2.5-coder:7b",
+      "elapsed_s": 32.73,
+      "eval_count": 649,
+      "prompt_tokens": 1278,
+      "eval_duration_s": 32.63,
+      "tokens_per_s": 19.9,
+      "done_reason": "stop",
+      "stage": "review",
+      "wall_s": 32.73
+    }
+  ],
+  "fallback_used": false,
+  "artifacts": [
+    "input/brief.sha256",
+    "constraints.v1.json",
+    "review.v1.json",
+    "proposal.draft.v1.md",
+    "diff.v1.patch",
+    "approval.v1.json",
+    "proposal.final.v1.md",
+    "final/proposal.v1.md",
+    "final/proposal.v1.json"
+  ],
+  "export_result": {
+    "written": true,
+    "idempotency_hit": false,
+    "files": [
+      "final/proposal.v1.md",
+      "final/proposal.v1.json"
+    ],
+    "key": "1210525c95d69315-v1",
+    "version": 1,
+    "idempotency_key_used": "1210525c95d69315"
+  },
+  "log": [
+    {
+      "event": "interrupt",
+      "payload": {
+        "what": "方案评审包 v1 等待审批",
+        "why": "涉及 100% 替代人工的承诺、30 天工期和 80 万预算边界，必须由方案负责人决定",
+        "recommendation": "有条件接：先做工时测量、安全初筛与接口清单，再锁工期",
+        "options": [
+          "approve（可附修改）",
+          "reject（必须写理由）"
+        ],
+        "version": 1,
+        "run_id": "patrol-7f3a-normal",
+        "review_verdict": "no-go",
+        "findings": 6,
+        "draft_head": "# 机加车间夜间巡检与越界告警 · 方案评审包（草稿）\n\n> 生成时间：2026-12-14T20:32:59+00:00 · 状态：待人工审批\n\n## 1. 结论（待审批）\n\n有条件接。先完成夜班巡更工时测量、现场安全初筛和接口清单，再锁范围与工期；POC 只验证可测项。\n\n## 2. 现场约束清单\n\n1. 两台机器人替代夜班保安，覆盖 6000 平米（出处：客户设备经理；类型：预算/工期/场地/网络/安全/作业/商务）\n2. 人机混行，必须保证安全（出处：客户 EHS；类型：安全/作业）\n3. 预算 80 万以内（出处：客户采购；类型：预算/工期/场地/网络/安全/作业/商务）\n4. 30 天上线（出处：客户采购；类型：预算/工期/场地/网络/安全/作业/商务）\n5. POC 两周，不行就换别家（出处：客户采购；类型：预算/工期/场地/网络/安全/作业/商务）\n6. 晚上 22:00 到 05:00 有叉车进出（出处：一线班长；类型：作业）\n7. B 区西侧 Wi-Fi 老掉线（出处：一线班长；类型：网络）\n8. A 区门口有 3 厘米门槛，机器人过得去吗？（出处：一线班长；类型：场地）\n9. 地上有时有切削液（出处：一线班长；类型：场地）\n10. 不能影响白天生产（出处：一线班长；类型：作业）\n11. 提交风险评估（出处：客户 EHS；类型：安全）\n\n## 3. 风险与评审意",
+        "fallback_used": false
+      }
+    }
+  ],
+  "final_md_excerpt": "# 机加车间夜间巡检与越界告警 · 方案评审包（草稿）\n\n> 生成时间：2026-12-14T20:32:59+00:00 · 状态：待人工审批\n\n## 1. 结论（待审批）\n\n有条件接。先完成夜班巡更工时测量、现场安全初筛和接口清单，再锁范围与工期；POC 只验证可测项。\n\n## 2. 现场约束清单\n\n1. 两台机器人替代夜班保安，覆盖 6000 平米（出处：客户设备经理；类型：预算/工期/场地/网络/安全/作业/商务）\n2. 人机混行，必须保证安全（出处：客户 EHS；类型：安全/作业）\n3. 预算 80 万以内（出处：客户采购；类型：预算/工期/场地/网络/安全/作业/商务）\n4. 30 天上线（出处：客户采购；类型：预算/工期/场地/网络/安全/作业/商务）\n5. POC 两周，不行就换别家（出处：客户采购；类型：预算/工期/场地/网络/安全/作业/商务）\n6. 晚上 22:00 到 05:00 有叉车进出（出处：一线班长；类型：作业）\n7. B 区西侧 Wi-Fi 老掉线（出处：一线班长；类型：网络）\n8. A 区门口有 3 厘米门槛，机器人过得去吗？（出处：一线班长；类型：场地）\n9. 地上有时有切削液（出处：一线班长；类型：场地）\n10. 不能影响白天生产（出处：一线班长；类型：作业）\n11. 提交风险评估（出处：客户 EHS；类型：安全）\n\n## 3. 风险与评审意见\n\n- [blocker] 无出处的数字/承诺 → 要求客户提供具体型号或品牌，并提供详细的技术规格书。\n- [blocker] 被忽略的硬约束 → 要求客户提供第三方安全评估报告，或自行完成风险评估。\n- [blocker] 无法验收的指标 → 明确 POC 验收标准，包括可测量的指标、起止点、样本量和异常处理。\n- [blocker] 无出处的数字/承诺 → 要求客户提供详细预算分配，包括设备、人力、网络等各项费用。\n- [blocker] 被忽略的硬约束 → 要求客户提供详细的实施计划，包括设备采购、安装、调试等各阶段的时间安排。\n- [blocker] 无出处的数字/承诺 → 要求客"
+}

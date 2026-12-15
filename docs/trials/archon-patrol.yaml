@@ -1,0 +1,37 @@
+name: patrol-review
+description: 机器人方案评审包的最小可恢复流程：校验材料 → 人工审批 → 通过导出 / 退回保留 v1。只使用 bash 与 wait 节点，不调用模型 Provider。
+mutates_checkout: true
+nodes:
+  - id: check
+    bash: |
+      set -eu
+      mkdir -p runs/archon
+      test -s sample/site-brief.md
+      sha256sum sample/site-brief.md | awk '{print $1}' > runs/archon/input.sha256
+      cp sample/site-brief.md runs/archon/v1-draft.md
+      echo "brief-ok sha256=$(cat runs/archon/input.sha256)"
+  - id: review
+    depends_on: [check]
+    wait:
+      form: approval
+      attention: |
+        请审批机器人方案评审包 v1。
+        输入校验：$check.output
+        通过：approve；退回：reject，并在评论里写理由。
+  - id: stop
+    depends_on: [review]
+    when: "$review.output.decision == 'reject'"
+    cancel: "人工退回：v1 已保留，未生成终版。"
+  - id: export
+    depends_on: [review]
+    when: "$review.output.decision == 'approve'"
+    bash: |
+      set -eu
+      mkdir -p runs/archon/final
+      if [ -f runs/archon/final/proposal.v1.md ]; then
+        echo "idempotency_hit=1"
+        exit 0
+      fi
+      cp runs/archon/v1-draft.md runs/archon/final/proposal.v1.md
+      printf 'decision=approve\napproved_by=SE-lead\n' > runs/archon/final/approval.txt
+      echo "exported=runs/archon/final/proposal.v1.md"

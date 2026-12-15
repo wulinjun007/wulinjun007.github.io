@@ -1,0 +1,10 @@
+{
+  "decision": "approve",
+  "reason": "补证清单和 v2 措辞可接受；进入 POC 前置条件确认",
+  "edits": [],
+  "approver": "SE-lead",
+  "at": "2026-12-14T20:34:27+00:00",
+  "version": 2,
+  "run_id": "patrol-7f3a-reject",
+  "fallback_used": false
+}

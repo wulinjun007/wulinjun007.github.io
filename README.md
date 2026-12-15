@@ -1,0 +1,93 @@
+# 现场之间 · Fieldwork
+
+机器人产品方案工程师的工作底稿：把现场的约束，翻译成可交付的方案、可复用的产品和可验证的价值。
+
+这是一个可本地打开、也可部署到 GitHub Pages 的静态知识库，包含：
+
+- 付费价值公式（增收 + 降本 + 止损 − 管理成本）与面试口述版
+- 合格 / 优秀 / 专家成长标尺，以及游戏交互转岗校准
+- 4 档 AI 工作流用法、评分卡、红队 Prompt、本地/远端架构图
+- 20 个已核验的 GitHub 自动化工作台（版本锁定、加权评分、中文机制流程图、环境四问、试跑指令）
+- 正常 / 超时 / 人工退回三条路径的可交互演练与录屏
+- 第一性原理七问、20 个指定思维模型核对 + 4 个补充模型、转型期 20 个陷阱
+- 最后一页：5 套可执行验证方案（价值 / 有效性 / 必要性）
+- 研究底稿、GitHub 核验记录、本地试跑报告、验证手册
+
+## 直接看
+
+- 本地打开：`index.html`（不需要服务器；交互与视频都在本地）
+- 或起本地服务：`python3 -m http.server 8787` → `http://127.0.0.1:8787/`
+
+## 目录
+
+```
+index.html                 单页网站
+assets/css/style.css       视觉与响应式
+assets/js/data.js          20 个项目的结构化数据（评分/证据/试跑）
+assets/js/content.js       价值项、思维模型、20 个陷阱、5 套验证、分支脚本
+assets/js/app.js           表格/筛选/模态框/分支演练/验证切换
+assets/img/                官方界面截图（注明路径/版本/commit）与 favicon
+assets/video/branch-demo.mp4  本站演练录屏（15.7s，564 KB）
+sample/site-brief.md       统一样题（脱敏）
+docs/deep-brief.md         深度研究底稿（专家四问 + 重写需求）
+docs/github-research.md    20 个项目逐项核验与证据链接
+docs/test-report.md        Archon / LangGraph / Dify 本地试跑报告
+docs/validation.md         5 套验证方案执行手册
+docs/iteration-log.md      5 轮去 AI 味与可视化优化记录
+docs/design-notes.md       50 条设计规范/组件/动效核对
+docs/trials/               Archon YAML、n8n 步骤
+tests/                     试跑脚本、配置、运行产物与证据
+runs/langgraph/            实际运行产物、日志、检查点（evidence）
+```
+
+## 核验到哪一步（别把“看过文档”当“跑通”）
+
+| 项目 | 状态 | 证据 |
+|---|---|---|
+| Archon v0.19.0 | 实测通过（无模型 Provider 的 bash + wait 工作流） | 暂停 → 批准恢复后 `check` 节点被跳过（`prior_success`）；退回分支 `export` 被跳过且不创建终版；日志见 `tests/archon/evidence/` |
+| LangGraph 1.3.3 | 实测通过（本地 `qwen2.5-coder:7b`） | normal / timeout / reject 全部检查为 true；产物见 `runs/langgraph/`，报告见 `docs/test-report.md` |
+| Dify 1.21.0 | 实测受限 | 源码/文档已核对（含 Human Input 源码）；本机无可用 Docker daemon，服务未拉起 |
+| Ollama 0.40.22 | 实测通过 | 本地运行 `qwen2.5-coder:7b`；基线 65.28s / 1277 tokens / 20.7 tok/s |
+| 其余 17 个项目 | 源码或文档可见 / 官方演示可见 | 详见 `docs/github-research.md`；试跑指令已给出，但未在本机执行 |
+
+**远端模型调用未验证**：本机没有配置任何远端模型 API 凭证；`timeout` 测试的回退目标是规则备份评审器，不是第二个远端模型。  
+**“人工审批”由测试脚本模拟**，不是真人；审批耗时未计入。
+
+## 一个重要的实测发现
+
+本机 7B 模型适合受 schema 约束的“抽取”，但红队评审输出偏泛（把“找出处、找硬约束、找不可验收指标”复述成通用待办），明显弱于规则备份评审器。结论：不要把小模型评审当结论；评审要么用更强模型/远端，要么用规则 + 人。规则备份评审的 6 条发现保留在 `runs/langgraph/artifacts/timeout/review.v1.json`。
+
+## 本地复现
+
+```bash
+# 1) LangGraph 三种路径（需 Ollama）
+python3 -m venv tests/.venv
+tests/.venv/bin/pip install -U langgraph langgraph-checkpoint-sqlite
+ollama pull qwen2.5-coder:7b
+tests/.venv/bin/python tests/langgraph/run_demo.py --mode timeout
+tests/.venv/bin/python tests/langgraph/run_demo.py --mode reject
+
+# 2) Archon（无 Provider；按 docs/trials/archon-patrol.yaml 建工作流）
+# 3) Dify：见 docs/test-report.md 第 5 节（需要可用的 Docker）
+```
+
+## 部署到 GitHub Pages
+
+```bash
+git init
+git add .
+git commit -m "Build Fieldwork robotics solution engineer knowledge base"
+gh repo create <owner>/<repo> --public --source=. --remote=origin --push
+gh api -X POST repos/<owner>/<repo>/pages -f source[branch]=main -f source[path]=/
+```
+
+## 设计与参考
+
+- 视觉：暖纸色 + 近黑 + 安全橙；宋体大标题配系统无衬线正文；1px 边线、8px 间距体系、克制动效。
+- 参考原则：Apple HIG（层级、克制、直接操作）与 GitHub Primer（间距、组件状态、100–300ms 动效、焦点可见、减少动效）。
+- 截图来自各项目公开仓库（LangGraph、n8n、OpenHands、Mastra、Vibe Kanban），版权归原项目所有，仅用于说明界面与机制；每张图的路径、版本在项目详情中标注。
+- 安全与合规：本站是工作底稿，不构成安全认证或法律意见；机器人现场安全以现行标准（如 ISO 12100、ISO 10218-1/-2:2025 等）、当地法规与持证评估为准。
+
+## 许可
+
+本站原创文字与代码可自由用于个人学习与内部研究，请保留出处链接；转载/商用请联系。第三方项目名称、截图与链接归各自作者所有，遵循各自许可证（n8n 为 Sustainable Use License，Dify 为修改版 Apache 2.0，Mastra/Langfuse/LiteLLM 含企业目录，Open WebUI 含品牌条款，使用前请核对）。

@@ -1,0 +1,22 @@
+{
+  "model": {
+    "model": "qwen2.5-coder:7b",
+    "elapsed_s": 65.28,
+    "eval_count": 1277,
+    "prompt_tokens": 861,
+    "eval_duration_s": 61.61,
+    "tokens_per_s": 20.7,
+    "done_reason": "stop"
+  },
+  "elapsed_s": 65.28,
+  "file": "runs/langgraph/baseline_qwen25coder7b.md",
+  "chars": 2070,
+  "has_citation": true,
+  "has_poc": true,
+  "sections": [
+    "约束",
+    "风险",
+    "验收",
+    "追问"
+  ]
+}

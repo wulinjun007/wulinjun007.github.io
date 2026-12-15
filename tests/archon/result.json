@@ -1,0 +1,26 @@
+{
+  "tool": "Archon v0.19.0 (darwin-arm64 binary, installed in isolated temp dir)",
+  "workflow": "tests/archon/demo-repo/.archon/workflows/patrol-review.yaml",
+  "provider": "none (bash + wait only); agent-backed workflow not tested",
+  "input": "sample/site-brief.md (copied into demo repo)",
+  "input_sha256": "fae5d44310b44abc9ecb375cfdc2cf6529890d88596b98fa15d157b502d75d03",
+  "runs": {
+    "approve": {
+      "run_id": "22536040-8583-481b-a2f2-c6376a0a5c72",
+      "observed": ["workflow paused at wait node", "approve resumed", "check node skipped (prior_success)", "export wrote runs/archon/final/proposal.v1.md", "workflow completed"],
+      "transcript": "tests/archon/evidence/approve_22536040.jsonl"
+    },
+    "reject_first_with_existing_final_from_prior_run": {
+      "run_id": "1852408b-2e60-44c7-975e-0e7baa5d2b2c",
+      "observed": ["workflow paused at wait node", "reject resumed", "check skipped (prior_success)", "export skipped (condition)", "stop node cancelled run"],
+      "note": "final/ already existed from earlier approved run; not a clean test, kept only as supplementary evidence",
+      "transcript": "tests/archon/evidence/reject_first_1852408b.jsonl"
+    },
+    "reject_clean": {
+      "run_id": "fc20dacf-34e2-4d8a-85e1-1e829dae8f7b",
+      "observed": ["final/ moved aside before run", "workflow paused at wait node", "reject resumed", "check skipped (prior_success)", "export skipped (condition)", "no final/ directory created", "v1 draft sha256 unchanged"],
+      "transcript": "tests/archon/evidence/reject_clean_fc20dacf.jsonl"
+    }
+  },
+  "not_verified": ["agent-backed workflow (no provider configured by design)", "web console UI", "timeout/fallback (not an Archon built-in in this test; handled by provider/CLI)"]
+}

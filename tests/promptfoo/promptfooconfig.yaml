@@ -1,0 +1,23 @@
+# Promptfoo 评测示例：同一份脱敏 brief，比较本地模型
+# 运行：npx promptfoo@0.128.0 eval -c tests/promptfoo/promptfooconfig.yaml && npx promptfoo@0.128.0 view
+description: 机器人方案评审包底线检查
+prompts:
+  - |
+    你是机器人方案评审工程师。根据以下材料输出《方案评审包》，必须包含：结论（接/不接/有条件接）、带出处的约束、5 类风险、可测的 POC 验收标准、追问清单。不要编造材料中没有的数字。
+    材料：{{brief}}
+providers:
+  - id: ollama:chat:qwen2.5-coder:7b
+    config:
+      apiBase: http://127.0.0.1:11434
+tests:
+  - vars:
+      brief: "客户预算 80 万，希望 30 天上线；EHS 要求人机混行安全但尚无安全评估；B 区西侧 Wi-Fi 老掉线；A 区门口有 3 厘米门槛；客户设备经理希望 100% 替代夜班保安。"
+    assert:
+      - type: contains
+        value: "风险"
+      - type: contains
+        value: "验收"
+      - type: javascript
+        value: "output.length > 200"
+      - type: llm-rubric
+        value: "明确指出 100% 替代夜班保安和 30 天上线都缺少依据或前置条件"
