@@ -97,6 +97,12 @@ gh api -X POST repos/<owner>/<repo>/pages -f source[branch]=main -f source[path]
 
 内容尚未经过医学专家审核，页面上已如实标注。
 
+## [摆摊指南](https://wulinjun007.github.io/stall-guide/)
+
+第一次摆摊，怎么选址、备货、算利润？用 7 个工具准备试卖，查阅 14 篇实战手册、六大洲 18 座城市的市集案例和 25 个 GitHub 项目。
+
+[访问网站](https://wulinjun007.github.io/stall-guide/) · [查看源码](https://github.com/wulinjun007/stall-guide)
+
 ## 许可
 
 本站原创文字与代码可自由用于个人学习与内部研究，请保留出处链接；转载/商用请联系。第三方项目名称、截图与链接归各自作者所有，遵循各自许可证（n8n 为 Sustainable Use License，Dify 为修改版 Apache 2.0，Mastra/Langfuse/LiteLLM 含企业目录，Open WebUI 含品牌条款，使用前请核对）。
