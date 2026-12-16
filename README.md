@@ -109,6 +109,12 @@ gh api -X POST repos/<owner>/<repo>/pages -f source[branch]=main -f source[path]
 
 [访问网站](https://wulinjun007.github.io/style-diagnosis/) · [查看源码](https://github.com/wulinjun007/style-diagnosis)
 
+## [SIYANG SUO · HMI 作品集复刻](https://wulinjun007.github.io/siyang-suo-hmi/#project-4)
+
+原作者为 [SIYANG SUO](https://siyangsuo.info/#project-4)。这份授权复刻展示收录五个奔驰座舱项目，可从第 04 屏体验线框车型、滚动切换和后排交互。
+
+[进入第 04 屏](https://wulinjun007.github.io/siyang-suo-hmi/#project-4) · [查看源码](https://github.com/wulinjun007/siyang-suo-hmi)
+
 ## 许可
 
 本站原创文字与代码可自由用于个人学习与内部研究，请保留出处链接；转载/商用请联系。第三方项目名称、截图与链接归各自作者所有，遵循各自许可证（n8n 为 Sustainable Use License，Dify 为修改版 Apache 2.0，Mastra/Langfuse/LiteLLM 含企业目录，Open WebUI 含品牌条款，使用前请核对）。
