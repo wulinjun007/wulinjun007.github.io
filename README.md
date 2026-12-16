@@ -103,6 +103,12 @@ gh api -X POST repos/<owner>/<repo>/pages -f source[branch]=main -f source[path]
 
 [访问网站](https://wulinjun007.github.io/stall-guide/) · [查看源码](https://github.com/wulinjun007/stall-guide)
 
+## [风格诊断 · 个人形象系统](https://wulinjun007.github.io/style-diagnosis/)
+
+把身体读成一套可执行的穿搭规则：色彩季型 × 骨相 × 骨架 × 脸型四维诊断，配 SVG 人台快速换装，颜色严格取自诊断色卡。单文件前端，零后端，含价值验证页。
+
+[访问网站](https://wulinjun007.github.io/style-diagnosis/) · [查看源码](https://github.com/wulinjun007/style-diagnosis)
+
 ## 许可
 
 本站原创文字与代码可自由用于个人学习与内部研究，请保留出处链接；转载/商用请联系。第三方项目名称、截图与链接归各自作者所有，遵循各自许可证（n8n 为 Sustainable Use License，Dify 为修改版 Apache 2.0，Mastra/Langfuse/LiteLLM 含企业目录，Open WebUI 含品牌条款，使用前请核对）。
