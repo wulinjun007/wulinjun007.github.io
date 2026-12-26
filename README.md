@@ -115,6 +115,12 @@ gh api -X POST repos/<owner>/<repo>/pages -f source[branch]=main -f source[path]
 
 [进入第 04 屏](https://wulinjun007.github.io/siyang-suo-hmi/#project-4) · [查看源码](https://github.com/wulinjun007/siyang-suo-hmi)
 
+## [System UI Kit · 独立游戏系统 UI 与交互规范](https://wulinjun007.github.io/sidebiz-14-indie-game-system-ui-kit/)
+
+11 个独立游戏系统界面的自绘线框与交互规则：进入 / 返回、默认焦点、三平台差异和四类异常态；附键盘与手柄可操作的线框 Demo、文档生成器、20 个 GitHub 项目实测和 50 个开源设计参考。
+
+[访问网站](https://wulinjun007.github.io/sidebiz-14-indie-game-system-ui-kit/) · [查看源码](https://github.com/wulinjun007/sidebiz-14-indie-game-system-ui-kit)
+
 ## 许可
 
 本站原创文字与代码可自由用于个人学习与内部研究，请保留出处链接；转载/商用请联系。第三方项目名称、截图与链接归各自作者所有，遵循各自许可证（n8n 为 Sustainable Use License，Dify 为修改版 Apache 2.0，Mastra/Langfuse/LiteLLM 含企业目录，Open WebUI 含品牌条款，使用前请核对）。
